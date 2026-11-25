@@ -1,0 +1,1480 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Kódovací dílna</title>
+<meta property="og:title" content="Kódovací dílna">
+<meta property="og:description" content="Nuly a jedničky, logické spojky a písmena jako čísla. Trénink i test pro 6. ročník.">
+<meta property="og:image" content="https://UZIVATEL.github.io/REPOZITAR/kodovaci-dilna-nahled.png">
+<meta property="og:url" content="https://UZIVATEL.github.io/REPOZITAR/kodovani.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: tři záložky (hodina 1, hodina 2, test); každá karta je samostatná aktivita na projektor i žákovský PC */
+:root{
+  --bg:#f1f2f6;
+  --surface:#ffffff;
+  --surface-2:#e6e9f1;
+  --fg:#141a2e;
+  --muted:#5a6178;
+  --line:#cfd4e2;
+  --accent:#3347b0;
+  --accent-soft:#e1e6fa;
+  --on-accent:#ffffff;
+  --lamp:#ffb627;
+  --lamp-edge:#c27c00;
+  --lamp-glow:rgba(255,182,39,.5);
+  --lamp-off:#e9ecf3;
+  --glass:#eef1f7;
+  --glass-edge:#b3bacd;
+  --fil:#97a0b6;
+  --fil-on:#fff8dd;
+  --metal:#cdd2dc;
+  --metal-edge:#868da0;
+  --cable:#3a4057;
+  --lamp-2:#ffd36e;
+  --on-lamp:#3d2a00;
+  --wire:#b8bfd0;
+  --good:#1a7a43;
+  --bad:#b3261e;
+  --shadow:0 1px 2px rgba(20,26,46,.07),0 6px 18px rgba(20,26,46,.06);
+  --f-display:"Chivo","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --surface:#171b2d; --surface-2:#20253b;
+    --fg:#e7e9f3; --muted:#a0a7c0; --line:#2d3350;
+    --accent:#8fa3ff; --accent-soft:#1c2547; --on-accent:#0b1030;
+    --lamp:#ffc247; --lamp-edge:#e09a12; --lamp-glow:rgba(255,194,71,.45); --lamp-off:#232842; --glass:#262c45; --glass-edge:#4d5578; --fil:#6c7493; --fil-on:#fff8dd; --metal:#5a6079; --metal-edge:#9097b0; --cable:#8890ad; --wire:#3d4462; --lamp-2:#e8b44c;
+    --good:#55cb8c; --bad:#f0837a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --surface:#171b2d; --surface-2:#20253b;
+  --fg:#e7e9f3; --muted:#a0a7c0; --line:#2d3350;
+  --accent:#8fa3ff; --accent-soft:#1c2547; --on-accent:#0b1030;
+  --lamp:#ffc247; --lamp-edge:#e09a12; --lamp-glow:rgba(255,194,71,.45); --lamp-off:#232842; --glass:#262c45; --glass-edge:#4d5578; --fil:#6c7493; --fil-on:#fff8dd; --metal:#5a6079; --metal-edge:#9097b0; --cable:#8890ad; --wire:#3d4462; --lamp-2:#e8b44c;
+  --good:#55cb8c; --bad:#f0837a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:var(--f-body); font-size:17px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:28px 56px;
+}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+
+.head{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,40px);margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.bytes-deco{font-family:var(--f-mono);font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.bytes-deco b{color:var(--lamp-edge);font-weight:600}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--f-display);font-weight:600;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:9px 13px;cursor:pointer;border-radius:6px 6px 0 0}
+.tab:hover{color:var(--fg);background:var(--surface-2)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+.tab:disabled:hover{background:none;color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.panel{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0}
+h3.minor{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:4px 0 0;font-weight:600}
+.task{margin:0;color:var(--muted);max-width:66ch}
+.note{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.btn{font-family:var(--f-body);font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);padding:9px 15px;border-radius:9px;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08);color:var(--on-accent)}
+.btn.ghost{background:transparent}
+.btn.big{font-size:17px;padding:11px 22px}
+
+.segs{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.sg{font-family:var(--f-body);font-size:14.5px;font-weight:600;background:var(--surface);color:var(--muted);border:0;border-right:1px solid var(--line);padding:7px 13px;cursor:pointer}
+.sg:last-child{border-right:0}
+.sg[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+.ask{font-family:var(--f-display);font-weight:600;font-size:21px;margin:0}
+.ask strong{font-family:var(--f-mono);color:var(--accent)}
+
+/* ---------- bity: řetěz žárovek ---------- */
+.bits{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:4px;max-width:720px;position:relative;padding-bottom:4px}
+.bits::before{content:"";position:absolute;left:4px;right:4px;top:30px;height:3px;border-radius:2px;background:var(--cable)}
+.bit{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 2px 8px;border:0;border-radius:12px;background:transparent;cursor:pointer;font:inherit;color:var(--fg);min-width:0}
+.bit:disabled{opacity:1;cursor:default}
+.bits:not(.locked) .bit:hover{background:var(--surface-2)}
+.bit-val{position:relative;z-index:1;height:26px;line-height:24px;padding:0 9px;margin-bottom:4px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:var(--f-mono);font-size:clamp(11px,2.3vw,14px);font-weight:600;color:var(--muted)}
+.cord{width:2px;height:10px;background:var(--cable)}
+.bulb{display:block;width:100%;max-width:58px;height:auto;overflow:visible}
+.glass{fill:var(--glass);stroke:var(--glass-edge);stroke-width:2;transition:fill .15s}
+.fil{fill:none;stroke:var(--fil);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.base{fill:var(--metal);stroke:var(--metal-edge);stroke-width:1.5}
+.bl{stroke:var(--metal-edge);stroke-width:1.3}
+.ray{stroke:var(--lamp);stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .15s}
+.lit .glass{fill:var(--lamp);stroke:var(--lamp-edge)}
+.lit .fil{stroke:var(--fil-on)}
+.lit .ray{opacity:1}
+.lit .bulb,g.cbulb.lit{filter:drop-shadow(0 0 9px var(--lamp-glow))}
+.rocker{margin-top:8px;min-width:42px;height:32px;padding:0 8px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-family:var(--f-mono);font-size:20px;font-weight:600;color:var(--muted)}
+.bit.lit .rocker{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (prefers-reduced-motion:reduce){.glass,.ray{transition:none}}
+.sumline{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.sumline b{color:var(--fg);font-weight:600}
+
+.answer{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+input.ans{font-family:var(--f-mono);font-size:24px;font-weight:600;padding:9px 14px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--fg);width:220px;max-width:100%}
+input.ans::placeholder{color:var(--muted);font-weight:400;opacity:.7}
+.ansbox{display:flex;flex-direction:column;gap:6px;align-self:flex-start;max-width:100%;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.ansbox label{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.ansbox.gate input.ans{width:260px}
+input.text{font-family:var(--f-mono);font-size:19px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);width:100%;max-width:520px}
+
+.status{font-family:var(--f-mono);font-size:14px;line-height:1.6;background:var(--surface-2);border-left:4px solid var(--line);padding:11px 13px;border-radius:0 8px 8px 0;color:var(--fg)}
+.status.ok{border-left-color:var(--good)}
+.status.err{border-left-color:var(--bad)}
+.status b{color:var(--accent)}
+
+/* ---------- pravítko a postup ---------- */
+.meter{position:relative;max-width:720px;padding-top:26px}
+.meter-track{display:flex;height:30px;border-radius:7px;background:var(--lamp-off);border:1px solid var(--line);overflow:hidden}
+.mseg{height:100%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--on-lamp);background:var(--lamp);border-right:2px solid var(--surface);overflow:hidden;min-width:0;transition:width .2s}
+.mseg:nth-child(even){background:var(--lamp-2)}
+@media (prefers-reduced-motion:reduce){.mseg{transition:none}}
+.meter-target{position:absolute;top:18px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--accent);border-radius:2px}
+.meter-target span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent)}
+.meter-target.l span{left:-2px;transform:none}
+.meter-target.r span{left:auto;right:-2px;transform:none}
+.meter-scale{display:flex;justify-content:space-between;max-width:720px;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:4px}
+.bit.asking{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px}
+.wt{border:2px solid var(--accent);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.wt h3{font-family:var(--f-display);font-weight:600;font-size:17px;margin:0;color:var(--accent)}
+.wt p{margin:0;max-width:66ch}
+.wt ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+.wt li{line-height:1.7}
+.wt li.final{list-style:none;margin-left:-24px;font-weight:600;color:var(--good)}
+.coin{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:999px;vertical-align:middle;margin:0 2px;background:var(--lamp);border:2px solid var(--lamp-edge);color:var(--on-lamp);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.hint-line{font-size:14.5px;color:var(--muted);margin:0}
+
+/* ---------- kolik čísel ---------- */
+.rangebox{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rangebox label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rangebox input[type=range]{width:240px;max-width:100%;accent-color:var(--accent)}
+.rangebox b{font-family:var(--f-mono);font-size:22px;color:var(--accent)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}
+.rung{font:inherit;font-family:var(--f-mono);font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.rung b{color:var(--fg)}
+.rung.key{border-style:dashed}
+.rung[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.rung[aria-pressed="true"] b{color:var(--on-accent)}
+.cb-out{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;background:var(--surface-2);border-radius:10px;padding:14px 16px}
+.cb-big{font-family:var(--f-display);font-weight:700;font-size:34px;line-height:1}
+.cb-big small{font-size:17px;font-weight:600;color:var(--muted)}
+.cb-facts{display:flex;flex-direction:column;gap:2px;font-family:var(--f-mono);font-size:14px;min-width:0}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,110px),1fr));gap:6px}
+.combo{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--surface)}
+.dots{display:flex;gap:4px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--lamp-off);border:1.5px solid var(--glass-edge)}
+.dot.on{background:var(--lamp);border-color:var(--lamp-edge);box-shadow:0 0 6px var(--lamp-glow)}
+.combo b{font-family:var(--f-mono);font-size:15px}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 15px;display:flex;flex-direction:column;gap:6px}
+.callout p{margin:0;max-width:68ch}
+details.more{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details.more summary{cursor:pointer;padding:11px 14px;font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--accent);list-style-position:inside}
+details.more[open] summary{border-bottom:1px solid var(--line)}
+.more-body{padding:14px;display:flex;flex-direction:column;gap:12px}
+.more-body p{margin:0;max-width:68ch}
+.bigrow{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-family:var(--f-mono);font-size:14.5px;align-items:baseline}
+.bigrow span{color:var(--muted);white-space:nowrap}
+.bigrow b{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.story{border-left:4px solid var(--lamp-edge);padding:2px 0 2px 12px}
+
+/* ---------- logika ---------- */
+.switches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;align-items:center;gap:12px;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.sw:disabled{opacity:.45;cursor:not-allowed}
+.sw-knob{width:44px;height:24px;border-radius:999px;background:var(--lamp-off);border:1px solid var(--line);position:relative;flex:none}
+.sw-knob::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:left .15s}
+.sw[aria-pressed="true"] .sw-knob{background:var(--accent-soft);border-color:var(--accent)}
+.sw[aria-pressed="true"] .sw-knob::after{left:22px;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.sw-knob::after{transition:none}}
+.sw small{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:block}
+.verdict{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface-2);border-radius:10px;padding:14px 16px}
+.circuit{background:var(--surface-2);border-radius:12px;padding:8px;overflow-x:auto}
+.circuit svg{display:block;width:100%;min-width:440px;max-width:660px;margin:0 auto;height:auto}
+.wire{fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.wire.live{stroke:var(--lamp-edge)}
+.flow{fill:none;stroke:var(--lamp);stroke-width:5;stroke-linecap:round;stroke-dasharray:3 15;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.term{fill:var(--surface);stroke:var(--fg);stroke-width:2.5}
+.lever{stroke:var(--fg);stroke-width:5;stroke-linecap:round}
+.swhit{fill:transparent;cursor:pointer}
+.swhit:hover + .swring{opacity:1}
+.swring{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4;opacity:0;pointer-events:none}
+.swlab{font-family:var(--f-mono);font-size:13px;font-weight:600;fill:var(--fg);text-anchor:middle}
+.swsub{font-family:var(--f-mono);font-size:12px;fill:var(--muted);text-anchor:middle}
+.bat{stroke:var(--fg);stroke-linecap:round}
+.batlab{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
+.sentence{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0;flex:1 1 240px;min-width:0}
+.sentence em{font-style:normal;color:var(--accent);font-family:var(--f-mono)}
+.vword{font-family:var(--f-mono);font-weight:600;font-size:15px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.vword.yes{border-color:var(--good);color:var(--good)}
+.ttwrap{overflow-x:auto}
+table.tt{border-collapse:collapse;font-family:var(--f-mono);font-size:14px;min-width:340px}
+table.tt th,table.tt td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+table.tt th{font-weight:600;color:var(--muted);font-size:12.5px}
+table.tt tr.cur td{background:var(--accent-soft);color:var(--fg);font-weight:600}
+
+.penal{display:flex;flex-wrap:wrap;gap:8px}
+.pi{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15.5px;display:inline-flex;gap:7px;align-items:baseline}
+.pi i{font-style:normal;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+.pi.yes{border-color:var(--good);color:var(--good)}
+.pi.no{color:var(--muted);text-decoration:line-through}
+.pi.no i{text-decoration:none}
+.stmt{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0;background:var(--surface-2);border-radius:10px;padding:14px 16px;text-wrap:balance}
+.stmt b{font-family:var(--f-mono);color:var(--accent)}
+
+/* ---------- text ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--surface);display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile-ch{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1}
+.tile-ch.sp{font-family:var(--f-mono);font-size:14px;font-weight:600;color:var(--muted);line-height:2.1}
+.tile dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-family:var(--f-mono);font-size:12.5px}
+.tile dt{color:var(--muted)}
+.tile dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tile.nonascii{border-color:var(--bad)}
+.tile .flag{font-family:var(--f-mono);font-size:11px;color:var(--bad);font-weight:600}
+
+.codes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--surface-2);border-radius:10px;padding:14px}
+.cc{font-family:var(--f-mono);font-size:22px;font-weight:600;padding:6px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.atab{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px}
+.ac{border:1px solid var(--line);border-radius:7px;padding:5px 3px;text-align:center;background:var(--surface);min-width:0}
+.ac b{display:block;font-family:var(--f-display);font-size:19px;line-height:1.2}
+.ac span{display:block;font-family:var(--f-mono);font-size:13px;font-weight:600}
+.ac small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+.bigq{font-family:var(--f-mono);font-size:clamp(30px,7vw,46px);font-weight:600;text-align:center;margin:2px 0;color:var(--accent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opt{text-align:left;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);cursor:pointer;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);color:var(--good);font-weight:600}
+.opt.wrongpick{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- test ---------- */
+.fields{display:flex;flex-wrap:wrap;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;flex:1 1 220px;min-width:0}
+.field label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input{font:inherit;font-size:19px;padding:9px 12px;border:2px solid var(--accent);border-radius:9px;background:var(--bg);color:var(--fg);min-width:0;width:100%}
+.rules{margin:0;padding-left:20px;color:var(--muted);max-width:64ch}
+.rules li{margin-bottom:4px}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.t-meta{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.t-q{font-family:var(--f-display);font-weight:600;font-size:19px;background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0;text-wrap:balance}
+#t-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.result{border:2px solid var(--fg);border-radius:14px;padding:18px 20px;background:var(--surface);max-width:560px;display:flex;flex-direction:column;gap:12px}
+.result .eyebrow{color:var(--muted)}
+.res-name{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0;line-height:1.15;overflow-wrap:anywhere}
+.res-sub{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0}
+.res-rows{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:15.5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:10px;font-variant-numeric:tabular-nums}
+.res-rows b{font-family:var(--f-mono);font-weight:600}
+.res-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.res-total{font-family:var(--f-display);font-weight:700;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.res-total small{font-size:18px;color:var(--muted);font-weight:600}
+.res-code{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right}
+.res-code b{display:block;font-size:17px;letter-spacing:.14em;color:var(--fg)}
+.howto{margin:0;max-width:64ch}
+kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
+</style>
+
+<div class="wrap">
+
+  <div class="head">
+    <div class="eyebrow">Informatika · 6. ročník</div>
+    <h1>Kódovací dílna</h1>
+    <p class="lede">Počítač umí rozlišit jen dva stavy: zapnuto a vypnuto. Tady zjistíš, jak z nul a jedniček poskládá čísla, logické výroky i písmena.</p>
+    <div class="bytes-deco" aria-hidden="true">0<b>1</b>00<b>1</b>0<b>11</b> · 0<b>11</b>0<b>1111</b> · 0<b>11</b>00<b>1</b>00</div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="true">1 · Nuly a jedničky</button>
+    <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">2 · Písmena jako čísla</button>
+    <button class="tab" role="tab" id="tab-test" aria-controls="p-test" aria-selected="false">Test</button>
+  </div>
+
+  <!-- ================= HODINA 1 ================= -->
+  <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin">
+
+    <div class="card">
+      <h2>Bajt na stole</h2>
+      <p class="task">Každá žárovka je jeden <strong>bit</strong>. Rozsvícená znamená 1, zhasnutá 0. Nad každou je její hodnota a hodnoty rozsvícených žárovek se sčítají. Osm bitů dohromady je jeden <strong>bajt</strong>.</p>
+      <div class="row">
+        <div class="segs" role="group" aria-label="Počet bitů">
+          <button class="sg" type="button" id="tb-n4" aria-pressed="false">4 bity · 0–15</button>
+          <button class="sg" type="button" id="tb-n8" aria-pressed="true">8 bitů · 0–255</button>
+        </div>
+        <div class="segs" role="group" aria-label="Režim">
+          <button class="sg" type="button" id="tb-mset" aria-pressed="true">Nastav číslo</button>
+          <button class="sg" type="button" id="tb-mread" aria-pressed="false">Přečti číslo</button>
+        </div>
+      </div>
+      <p class="hint-line">Hodnoty jdou zprava: 1, 2, 4, 8… každá je dvakrát větší než ta vedle. Rozdíl mezi 4 a 8 bity vysvětluje další karta.</p>
+      <p class="ask" id="tb-ask"></p>
+      <div class="bits" id="tb-bits"></div>
+      <div id="tb-meterbox">
+        <div class="meter"><div class="meter-track" id="tb-track" aria-hidden="true"></div><div class="meter-target" id="tb-target"><span></span></div></div>
+        <div class="meter-scale"><span>0</span><span id="tb-max">255</span></div>
+      </div>
+      <div class="sumline"><span>binárně <b id="tb-bin"></b></span><span id="tb-sumwrap">součet <b id="tb-sum"></b></span></div>
+      <div class="answer" id="tb-read" hidden>
+        <input class="ans" id="tb-in" type="text" inputmode="numeric" autocomplete="off" placeholder="číslo" aria-label="Desítkové číslo">
+        <button class="btn primary" type="button" id="tb-check">Zkontrolovat</button>
+        <button class="btn ghost" type="button" id="tb-show">Ukázat řešení</button>
+      </div>
+      <div class="status" id="tb-status" aria-live="polite"></div>
+      <div class="wt" id="wt" hidden>
+        <h3>Jak na to</h3>
+        <p id="wt-intro"></p>
+        <ol id="wt-list"></ol>
+        <div class="row"><button class="btn primary" type="button" id="wt-step">Další krok</button><button class="btn ghost" type="button" id="wt-close">Zavřít postup</button></div>
+      </div>
+      <div class="row"><button class="btn" type="button" id="tb-how">Jak na to?</button><button class="btn" type="button" id="tb-next">Další číslo</button><span class="t-meta" id="tb-count"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>4 bity, nebo 8 bitů?</h2>
+      <p class="task"><strong>Bit</strong> je jedna žárovka, která umí dva stavy. Čím víc žárovek, tím víc různých čísel jimi zapíšeš. Posuň jezdcem a sleduj, co se stane.</p>
+      <div class="rangebox"><label for="cb-n">Počet žárovek</label><input type="range" id="cb-n" min="1" max="8" value="3"><b id="cb-nv">3</b></div>
+      <div class="ladder" id="cb-ladder"></div>
+      <div class="cb-out">
+        <div class="cb-big" id="cb-big"></div>
+        <div class="cb-facts"><span id="cb-f1"></span><span id="cb-f2"></span></div>
+      </div>
+      <div class="combos" id="cb-combos"></div>
+      <div class="callout">
+        <p><strong>4 bity</strong> zapíšou 16 čísel, od 0 do 15. Na dny v týdnu nebo měsíce v roce to stačí, na celou abecedu ne.</p>
+        <p><strong>8 bitů = 1 bajt</strong> zapíše 256 čísel, od 0 do 255. To už stačí na všechna písmena, číslice i znaky. Proto má v tabulce ASCII každé písmeno právě jeden bajt (to uvidíš v další hodině).</p>
+        <p>Každá žárovka navíc <strong>zdvojnásobí</strong> počet možností: všechno, co šlo dřív, jde jednou se zhasnutou a jednou s rozsvícenou novou žárovkou.</p>
+      </div>
+      <details class="more">
+        <summary>Pro zvídavé: 16, 32 a 64 bitů</summary>
+        <div class="more-body">
+          <p>Procesor v počítači nebo mobilu pracuje s celou řadou žárovek najednou, v jednom kroku. Dnešní počítače jsou <strong>64bitové</strong>, starší byly 32bitové. Podívej, jak rychle roste největší číslo:</p>
+          <div class="bigrow">
+            <span>8 bitů</span><b>255</b>
+            <span>16 bitů</span><b>65 535</b>
+            <span>32 bitů</span><b>4 294 967 295 (přes 4 miliardy)</b>
+            <span>64 bitů</span><b>18 446 744 073 709 551 615 (asi 18 trilionů)</b>
+          </div>
+          <p>Víc bitů najednou znamená, že počítač v jednom kroku zvládne <strong>větší čísla</strong> a může používat <strong>víc paměti</strong>. Každý bajt v paměti RAM má totiž své číslo, jako dům číslo popisné. 32bitový počítač umí očíslovat jen asi 4 miliardy bajtů, takže víc než 4&nbsp;GB paměti nevyužije. 64bitový jich zvládne nepředstavitelně víc. Rychlejší ani „chytřejší“ ale počítač jen kvůli tomu není.</p>
+          <p class="story"><strong>Pac-Man (1980)</strong> si číslo levelu pamatoval v 8 bitech. Do 255 to šlo, ale na 256. levelu číslo „přeteklo“ a půlka obrazovky se zaplnila nesmysly. Ten level nejde dohrát.</p>
+          <p class="story"><strong>Gangnam Style (2014)</strong> bylo první video, které rozbilo počítadlo zhlédnutí na YouTube. Počítadlo bylo 32bitové a jeden bit si nechávalo na znaménko minus, takže zvládlo nejvýš 2&nbsp;147&nbsp;483&nbsp;647. Video ho překonalo a YouTube muselo přejít na 64 bitů.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Logické spojky</h2>
+      <p class="task"><strong>Výrok</strong> je věta, o které jde rozhodnout, jestli platí. Vyber spojku a cvakej vypínači – v obrázku, nebo tlačítky pod ním. Když žárovka svítí, výrok platí.</p>
+      <div class="switches">
+        <button class="sw" type="button" id="lg-a" aria-pressed="true"><span class="sw-knob"></span><span>Mám tužku<small id="lg-a-t">ano</small></span></button>
+        <button class="sw" type="button" id="lg-b" aria-pressed="false"><span class="sw-knob"></span><span>Mám gumu<small id="lg-b-t">ne</small></span></button>
+      </div>
+      <div class="segs" role="group" aria-label="Spojka">
+        <button class="sg" type="button" data-op="and" aria-pressed="true">A</button>
+        <button class="sg" type="button" data-op="or" aria-pressed="false">NEBO</button>
+        <button class="sg" type="button" data-op="not" aria-pressed="false">NE</button>
+      </div>
+      <div class="circuit"><svg id="lg-svg" viewBox="0 0 500 200" role="img" aria-label="Elektrický obvod: baterie, vypínače a žárovka"></svg></div>
+      <div class="verdict">
+        <p class="sentence" id="lg-sent"></p>
+        <span class="vword" id="lg-v"></span>
+      </div>
+      <p class="note" id="lg-rule"></p>
+      <div class="ttwrap"><table class="tt" id="lg-tt"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Pravda, nebo nepravda?</h2>
+      <p class="task">Podívej se, co je v penálu a co v něm chybí. Pak rozhodni, jestli výrok platí.</p>
+      <div class="penal" id="pq-penal"></div>
+      <p class="stmt" id="pq-stmt"></p>
+      <div class="row">
+        <button class="btn big" type="button" id="pq-yes">Pravda</button>
+        <button class="btn big" type="button" id="pq-no">Nepravda</button>
+      </div>
+      <div class="status" id="pq-status" aria-live="polite"></div>
+      <div class="row"><button class="btn" type="button" id="pq-next">Další výrok</button><span class="t-meta" id="pq-count"></span></div>
+    </div>
+
+  </section>
+
+  <!-- ================= HODINA 2 ================= -->
+  <section class="panel" id="p-txt" role="tabpanel" aria-labelledby="tab-txt" hidden>
+
+    <div class="card">
+      <h2>Psací stroj</h2>
+      <p class="task">Napiš cokoli. Uvidíš, jaké číslo má každý znak a jak vypadá v nulách a jedničkách. Kód ve sloupci <strong>Alt+X</strong> ti ukáže i Word: napiš písmeno, zmáčkni levý <kbd>Alt</kbd> + <kbd>X</kbd> a písmeno se změní na kód.</p>
+      <input class="text" id="tw-in" type="text" maxlength="24" value="Ahoj!" autocomplete="off" aria-label="Text k převedení na kódy">
+      <div class="tiles" id="tw-tiles"></div>
+      <p class="note">Písmena s háčky a čárkami se do původní tabulky ASCII nevešla. Mají vyšší čísla z větší tabulky Unicode a appka je označí červeně.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tajná zpráva</h2>
+      <p class="task">Počítač poslal slovo jako řadu čísel. Najdi každé číslo v tabulce dole, poskládej slovo a napiš ho.</p>
+      <div class="segs" role="group" aria-label="Zápis kódů">
+        <button class="sg" type="button" id="tz-dec" aria-pressed="true">Čísla</button>
+        <button class="sg" type="button" id="tz-hex" aria-pressed="false">Jako v učebnici (Alt+X)</button>
+      </div>
+      <div class="codes" id="tz-codes"></div>
+      <div class="answer">
+        <input class="ans" id="tz-in" type="text" autocomplete="off" placeholder="slovo" aria-label="Rozluštěné slovo">
+        <button class="btn primary" type="button" id="tz-check">Zkontrolovat</button>
+        <button class="btn" type="button" id="tz-next">Nové slovo</button>
+      </div>
+      <div class="status" id="tz-status" aria-live="polite"></div>
+      <h3 class="minor">Tabulka malých písmen</h3>
+      <div class="atab" id="tz-tab"></div>
+    </div>
+
+    <div class="card">
+      <h2>Zkratky a smajlíci</h2>
+      <p class="task">Zkratky a smajlíky vymysleli lidé, aby nemuseli tolik psát. Víš, co znamenají? Smajlíka líp přečteš, když hlavu nakloníš doleva.</p>
+      <p class="bigq" id="zq-q"></p>
+      <div class="opts" id="zq-opts"></div>
+      <div class="status" id="zq-status" aria-live="polite"></div>
+      <div class="row"><button class="btn" type="button" id="zq-next">Další</button><span class="t-meta" id="zq-count"></span></div>
+    </div>
+
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section class="panel" id="p-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+
+    <div class="card" id="test-gate">
+      <h2>Test je zamčený</h2>
+      <p class="task">Heslo ti řekne učitel, až bude test na řadě.</p>
+      <div class="ansbox gate"><label for="t-pass">Heslo k testu</label><input class="ans" id="t-pass" type="text" autocomplete="off" spellcheck="false"></div>
+      <div class="row"><button class="btn primary" type="button" id="t-unlock">Odemknout</button></div>
+      <div class="status" id="t-gate-status" hidden></div>
+    </div>
+
+    <div class="card" id="test-start" hidden>
+      <h2>Test: Jak se kódují data</h2>
+      <p class="task">Pět úkolů, dohromady 20 bodů. Na konci dostaneš kartu s výsledkem, kterou odevzdáš v Teams.</p>
+      <ul class="rules">
+        <li>U každé otázky se počítá <strong>první odpověď</strong>. Nejdřív přemýšlej, potom klikej.</li>
+        <li>Během testu jsou tréninkové záložky zamčené.</li>
+        <li>Stránku během testu neobnovuj, přišel bys o rozdělanou práci.</li>
+      </ul>
+      <div class="fields">
+        <div class="field"><label for="t-name">Jméno a příjmení</label><input id="t-name" type="text" autocomplete="off" maxlength="40"></div>
+        <div class="field" style="flex:0 1 130px"><label for="t-class">Třída</label><input id="t-class" type="text" autocomplete="off" maxlength="6" placeholder="6.A"></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="t-start">Spustit test</button></div>
+      <div class="status" id="t-start-status" hidden></div>
+    </div>
+
+    <div class="card" id="test-task" hidden>
+      <div class="t-head"><h2 id="t-title"></h2><span class="t-meta" id="t-meta"></span></div>
+      <p class="task" id="t-desc"></p>
+      <div id="t-body"></div>
+      <div class="status" id="t-status" aria-live="polite"></div>
+      <div class="row" id="t-actions"></div>
+    </div>
+
+    <div class="panel" id="test-result" hidden>
+      <div class="result" id="res-card">
+        <div class="eyebrow">Kódovací dílna · test kódování dat</div>
+        <p class="res-name" id="res-name"></p>
+        <p class="res-sub" id="res-sub"></p>
+        <div class="res-rows" id="res-rows"></div>
+        <div class="res-foot">
+          <div class="res-total"><span id="res-total"></span><small> / 20 b</small></div>
+          <div class="res-code">kontrolní kód<b id="res-code"></b></div>
+        </div>
+      </div>
+      <div class="row" id="dl-row" hidden><button class="btn primary" type="button" id="t-dl">Stáhnout obrázek</button></div>
+      <div class="status" id="dl-status" hidden></div>
+      <p class="howto" id="howto-dl" hidden><strong>Jak odevzdat:</strong> klikni na Stáhnout obrázek, potvrď uložení a stažený soubor nahraj do zadání v Teams.</p>
+      <p class="howto"><strong id="shot-lead">Jak odevzdat:</strong> zmáčkni <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, tažením myši označ celou kartu s výsledkem a obrázek vlož (<kbd>Ctrl</kbd> + <kbd>V</kbd>) do zadání v Teams.</p>
+      <div class="row"><button class="btn ghost" type="button" id="t-again">Zkusit test znovu</button></div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= pomocníci ================= */
+  function byId(id){ return document.getElementById(id); }
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle(a){
+    var arr = a.slice();
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; });
+  }
+  function setStatus(id, html, cls){
+    var s = byId(id);
+    s.className = "status" + (cls ? " " + cls : "");
+    s.innerHTML = html;
+  }
+  function segPress(btns, on){
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b === on ? "true" : "false"); });
+  }
+  function onEnter(input, fn){
+    input.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); fn(); } });
+  }
+
+  /* ================= záložky ================= */
+  var tabs = [["tab-bin","p-bin"],["tab-txt","p-txt"],["tab-test","p-test"]];
+  tabs.forEach(function(pair){
+    byId(pair[0]).addEventListener("click", function(){
+      tabs.forEach(function(p){
+        var on = (p[0] === pair[0]);
+        byId(p[0]).setAttribute("aria-selected", on ? "true" : "false");
+        byId(p[1]).hidden = !on;
+      });
+    });
+  });
+
+  /* ================= žárovka ================= */
+  // visící žárovka (patice nahoře), střed baňky ~ (32,58)
+  var RAYS = [0,35,70,90,110,145,180].map(function(deg){
+    var r = deg * Math.PI / 180, cx = 32, cy = 58;
+    return '<line class="ray" x1="' + (cx + Math.cos(r) * 30).toFixed(1) + '" y1="' + (cy + Math.sin(r) * 30).toFixed(1) +
+      '" x2="' + (cx + Math.cos(r) * 37).toFixed(1) + '" y2="' + (cy + Math.sin(r) * 37).toFixed(1) + '"/>';
+  }).join("");
+  var BULB_INNER = RAYS +
+    '<path class="glass" d="M22 20 C22 26 21 29 19 32 C14 39 8 45 8 56 C8 72 18 84 32 84 C46 84 56 72 56 56 C56 45 50 39 45 32 C43 29 42 26 42 20 Z"/>' +
+    '<path class="fil" d="M27 21 L27 44 M37 21 L37 44 M27 44 L29.5 52 L32 46 L34.5 52 L37 44"/>' +
+    '<rect class="base" x="22" y="2" width="20" height="19" rx="2.5"/>' +
+    '<line class="bl" x1="22" y1="8" x2="42" y2="8"/><line class="bl" x1="22" y1="14" x2="42" y2="14"/>';
+  var BULB_SVG = '<svg class="bulb" viewBox="0 0 64 98" aria-hidden="true">' + BULB_INNER + '</svg>';
+
+  /* ================= bity ================= */
+  function Bits(box, n, onChange){
+    var self = {n:n, val:0, locked:false};
+    var btns = [];
+    box.innerHTML = "";
+    box.style.setProperty("--n", n);
+    for(var i = n - 1; i >= 0; i--){
+      var w = 1 << i;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "bit"; b.dataset.w = w;
+      b.innerHTML = '<span class="bit-val">' + w + '</span><span class="cord"></span>' + BULB_SVG + '<span class="rocker">0</span>';
+      b.addEventListener("click", function(ev){
+        if(self.locked) return;
+        self.set(self.val ^ Number(ev.currentTarget.dataset.w));
+        if(onChange) onChange(self.val);
+      });
+      box.appendChild(b);
+      btns.push(b);
+    }
+    self.set = function(v){
+      self.val = v;
+      btns.forEach(function(b){
+        var on = (v & Number(b.dataset.w)) !== 0;
+        b.classList.toggle("lit", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", "bit s hodnotou " + b.dataset.w + ": " + (on ? "1" : "0"));
+        b.querySelector(".rocker").textContent = on ? "1" : "0";
+      });
+    };
+    self.lock = function(l){
+      self.locked = l;
+      box.classList.toggle("locked", l);
+      btns.forEach(function(b){ b.disabled = l; });
+    };
+    self.set(0);
+    return self;
+  }
+  function binStr(v, n){ var s = v.toString(2); while(s.length < n) s = "0" + s; return s; }
+  function sumText(v, n){
+    var parts = [];
+    for(var i = n - 1; i >= 0; i--){ if(v & (1 << i)) parts.push(1 << i); }
+    if(!parts.length) return "0";
+    if(parts.length === 1) return String(v);
+    return parts.join(" + ") + " = " + v;
+  }
+
+  /* ================= HODINA 1: bajt na stole ================= */
+  var tb = {n:8, mode:"set", target:0, read:0, solved:false, count:0};
+  var tbBits = null;
+  function tbBuild(){
+    tbBits = Bits(byId("tb-bits"), tb.n, tbChange);
+    tbNew();
+  }
+  function tbShowSum(){
+    var hideAns = (tb.mode === "read" && !tb.solved);
+    byId("tb-bin").textContent = binStr(tbBits.val, tb.n);
+    byId("tb-sum").textContent = sumText(tbBits.val, tb.n);
+    byId("tb-sumwrap").hidden = hideAns;
+    var max = (1 << tb.n) - 1, track = byId("tb-track");
+    byId("tb-meterbox").hidden = hideAns;
+    byId("tb-max").textContent = max;
+    track.innerHTML = "";
+    for(var i = tb.n - 1; i >= 0; i--){
+      var w = 1 << i;
+      if(tbBits.val & w){
+        var d = document.createElement("div");
+        d.className = "mseg";
+        d.style.width = (w / max * 100) + "%";
+        d.textContent = (w / max >= 0.05) ? w : "";
+        track.appendChild(d);
+      }
+    }
+    var tg = byId("tb-target");
+    tg.hidden = (tb.mode !== "set");
+    if(tb.mode === "set"){
+      var pct = tb.target / max * 100;
+      tg.style.left = pct + "%";
+      tg.className = "meter-target" + (pct < 12 ? " l" : (pct > 88 ? " r" : ""));
+      tg.querySelector("span").textContent = "cíl " + tb.target;
+    }
+  }
+  function tbCount(){ byId("tb-count").textContent = tb.count ? "Vyřešeno: " + tb.count : ""; }
+  function tbNew(){
+    var max = (1 << tb.n) - 1;
+    tb.solved = false;
+    wtClose();
+    if(tb.mode === "set"){
+      tb.target = rnd(1, max);
+      tbBits.lock(false); tbBits.set(0);
+      byId("tb-ask").innerHTML = "Nastav číslo <strong>" + tb.target + "</strong>";
+      byId("tb-read").hidden = true;
+      setStatus("tb-status", "Klikáním rozsvěcuj a zhasínej žárovky, dokud součet nebude " + tb.target + ".", "");
+    }else{
+      do{ tb.read = rnd(1, max); }while(tb.read === tbBits.val);
+      tbBits.set(tb.read); tbBits.lock(true);
+      byId("tb-ask").innerHTML = "Jaké číslo ukazují rozsvícené žárovky?";
+      byId("tb-read").hidden = false;
+      byId("tb-in").value = "";
+      setStatus("tb-status", "Sečti hodnoty nad rozsvícenými žárovkami a napiš výsledek.", "");
+    }
+    tbShowSum();
+  }
+  function tbChange(v){
+    tbShowSum();
+    if(tb.mode === "set" && v === tb.target && !tb.solved){
+      tb.solved = true; tb.count++; tbCount();
+      tbBits.lock(true);
+      setStatus("tb-status", "Správně! " + tb.target + " je binárně <b>" + binStr(v, tb.n) + "</b>. Dej Další číslo.", "ok");
+    }
+  }
+  function tbCheck(){
+    if(tb.mode !== "read" || tb.solved) return;
+    var raw = byId("tb-in").value.trim();
+    if(!/^\d+$/.test(raw)){ setStatus("tb-status", "Napiš číslo, třeba 13.", "err"); return; }
+    if(Number(raw) === tb.read){
+      tb.solved = true; tb.count++; tbCount(); tbShowSum();
+      setStatus("tb-status", "Správně! " + sumText(tb.read, tb.n) + ".", "ok");
+    }else{
+      setStatus("tb-status", raw + " to není. Projdi žárovky zleva doprava a sečti jen hodnoty nad těmi rozsvícenými.", "err");
+    }
+  }
+  byId("tb-check").addEventListener("click", tbCheck);
+  onEnter(byId("tb-in"), tbCheck);
+  byId("tb-show").addEventListener("click", function(){
+    if(tb.mode !== "read") return;
+    tb.solved = true; tbShowSum();
+    setStatus("tb-status", "Řešení: " + sumText(tb.read, tb.n) + ". Zkus další číslo.", "");
+  });
+  byId("tb-next").addEventListener("click", tbNew);
+
+  /* --- Jak na to: postup krok za krokem --- */
+  var wt = {steps:[], i:0, final:""};
+  function coin(w){ return '<span class="coin">' + w + '</span>'; }
+  function clearAsking(){
+    Array.prototype.forEach.call(byId("tb-bits").querySelectorAll(".bit.asking"), function(b){ b.classList.remove("asking"); });
+  }
+  function wtClose(){ byId("wt").hidden = true; clearAsking(); }
+  function wtButtons(){
+    var done = wt.i >= wt.steps.length;
+    byId("wt-step").hidden = done;
+    if(!done) byId("wt-step").textContent = wt.i === 0 ? "Začít" : "Další krok";
+  }
+  function wtStart(){
+    var vals = [];
+    for(var k = tb.n - 1; k >= 0; k--) vals.push(1 << k);
+    byId("wt-list").innerHTML = "";
+    byId("wt").hidden = false;
+    tbBits.lock(true);
+    if(tb.mode === "set"){
+      var rest = tb.target;
+      tbBits.set(0);
+      byId("wt-intro").innerHTML = "Hledáme číslo <b>" + tb.target + "</b>. Jdeme od největší žárovky a u každé se ptáme: vejde se do toho, co nám ještě zbývá? Představ si mince v peněžence – vybíráš, kterými zaplatíš.";
+      wt.steps = vals.map(function(w){ return function(){
+        if(w <= rest){
+          rest -= w; tbBits.set(tbBits.val | w);
+          return {w:w, h:"Vejde se " + coin(w) + " do " + (rest + w) + "? <b>Ano</b> → rozsviť ji. Zbývá " + rest + "."};
+        }
+        return {w:w, h:"Vejde se " + coin(w) + " do " + rest + "? Ne → nech ji zhasnutou."};
+      }; });
+      wt.final = "Hotovo: " + sumText(tb.target, tb.n) + ". Binárně " + binStr(tb.target, tb.n) + ".";
+    }else{
+      var sum = 0;
+      byId("wt-intro").innerHTML = "Projdeme žárovky zleva doprava. Když žárovka svítí, přičteme její hodnotu. Když nesvítí, nepřičteme nic.";
+      wt.steps = vals.map(function(w){ return function(){
+        if(tb.read & w){ sum += w; return {w:w, h:coin(w) + " svítí → přičti " + w + ". Zatím máme " + sum + "."}; }
+        return {w:w, h:coin(w) + " nesvítí → nepřičítej nic."};
+      }; });
+      wt.final = "Výsledek: " + sumText(tb.read, tb.n) + ".";
+    }
+    wt.i = 0;
+    tbShowSum();
+    wtButtons();
+    setStatus("tb-status", "Postup najdeš v rámečku Jak na to – klikej na jeho tlačítko.", "");
+  }
+  function wtStep(){
+    if(wt.i >= wt.steps.length) return;
+    var r = wt.steps[wt.i]();
+    wt.i++;
+    clearAsking();
+    var b = byId("tb-bits").querySelector('.bit[data-w="' + r.w + '"]');
+    if(b) b.classList.add("asking");
+    var li = document.createElement("li");
+    li.innerHTML = r.h;
+    byId("wt-list").appendChild(li);
+    if(wt.i >= wt.steps.length){
+      var f = document.createElement("li");
+      f.className = "final"; f.textContent = wt.final;
+      byId("wt-list").appendChild(f);
+      tb.solved = true;
+      clearAsking();
+      setStatus("tb-status", "Postup je hotový. Zkus další číslo sám.", "ok");
+    }
+    tbShowSum();
+    wtButtons();
+  }
+  byId("tb-how").addEventListener("click", wtStart);
+  byId("wt-step").addEventListener("click", wtStep);
+  byId("wt-close").addEventListener("click", wtClose);
+  var tbN = [byId("tb-n4"), byId("tb-n8")], tbM = [byId("tb-mset"), byId("tb-mread")];
+  byId("tb-n4").addEventListener("click", function(){ tb.n = 4; segPress(tbN, this); tbBuild(); });
+  byId("tb-n8").addEventListener("click", function(){ tb.n = 8; segPress(tbN, this); tbBuild(); });
+  byId("tb-mset").addEventListener("click", function(){ tb.mode = "set"; segPress(tbM, this); tbNew(); });
+  byId("tb-mread").addEventListener("click", function(){ tb.mode = "read"; segPress(tbM, this); tbNew(); });
+  tbBuild();
+
+  /* ================= HODINA 1: kolik čísel se vejde ================= */
+  function bitWord(n){ return n === 1 ? "bit" : (n <= 4 ? "bity" : "bitů"); }
+  function cbRender(n){
+    byId("cb-n").value = n;
+    byId("cb-nv").textContent = n;
+    var count = 1 << n, max = count - 1;
+    var lad = byId("cb-ladder");
+    lad.innerHTML = "";
+    for(var k = 1; k <= 8; k++){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rung" + (k === 4 || k === 8 ? " key" : "");
+      b.setAttribute("aria-pressed", k === n ? "true" : "false");
+      b.innerHTML = k + " " + bitWord(k) + " → <b>" + (1 << k) + "</b>" + (k === 8 ? " · 1 bajt" : "");
+      b.dataset.k = k;
+      b.addEventListener("click", function(ev){ cbRender(Number(ev.currentTarget.dataset.k)); });
+      lad.appendChild(b);
+    }
+    var twos = []; for(var i = 0; i < n; i++) twos.push("2");
+    byId("cb-big").innerHTML = count + " <small>různých čísel (0 až " + max + ")</small>";
+    byId("cb-f1").textContent = "počet možností: " + (n === 1 ? "2" : twos.join(" × ") + " = " + count);
+    byId("cb-f2").textContent = "největší číslo: všechny svítí → " + sumText(max, n);
+    var box = byId("cb-combos");
+    box.innerHTML = "";
+    box.style.setProperty("--cw", (n * 18 + 62) + "px");
+    if(n <= 4){
+      for(var v = 0; v < count; v++){
+        var c = document.createElement("div");
+        c.className = "combo";
+        var dots = "";
+        for(var j = n - 1; j >= 0; j--) dots += '<span class="dot' + ((v >> j) & 1 ? " on" : "") + '"></span>';
+        c.innerHTML = '<span class="dots">' + dots + '</span><b>' + v + '</b>';
+        box.appendChild(c);
+      }
+    }else{
+      var m = document.createElement("p");
+      m.className = "note";
+      m.textContent = "Možností je už " + count + ", sem by se všechny nevešly. Vrať jezdec na 1 až 4 a uvidíš je všechny vypsané.";
+      box.appendChild(m);
+    }
+  }
+  byId("cb-n").addEventListener("input", function(){ cbRender(Number(this.value)); });
+  cbRender(3);
+
+  /* ================= HODINA 1: logické spojky ================= */
+  var lg = {a:true, b:false, op:"and"};
+  var OPF = {
+    and:function(a,b){ return a && b; },
+    or:function(a,b){ return a || b; },
+    not:function(a){ return !a; }
+  };
+  var RULE = {
+    and:"Spojka A: výrok platí jen tehdy, když platí obě části. Vypínače jsou za sebou, proud projde, jen když jsou sepnuté oba.",
+    or:"Spojka NEBO: výrok platí, když platí aspoň jedna část, klidně i obě. Vypínače jsou vedle sebe, proud si najde cestu kterýmkoli sepnutým. Pozor, v informatice NEBO neznamená „jen jedno z toho“.",
+    not:"NE (negace) obrací pravdivost: z pravdy udělá nepravdu a naopak. Vypínač je proto zapojený obráceně – když tužku máš, obvod se rozpojí."
+  };
+  function yn(v){ return v ? "ano" : "ne"; }
+  function lgRender(){
+    byId("lg-a").setAttribute("aria-pressed", lg.a ? "true" : "false");
+    byId("lg-b").setAttribute("aria-pressed", lg.b ? "true" : "false");
+    byId("lg-a-t").textContent = yn(lg.a);
+    byId("lg-b-t").textContent = yn(lg.b);
+    byId("lg-b").disabled = (lg.op === "not");
+    var res, sent;
+    if(lg.op === "not"){ res = !lg.a; sent = "<em>NEMÁM</em> tužku."; }
+    else{ res = OPF[lg.op](lg.a, lg.b); sent = "Mám tužku <em>" + (lg.op === "and" ? "A" : "NEBO") + "</em> mám gumu."; }
+    byId("lg-sent").innerHTML = sent;
+    lgCircuit(res);
+    var v = byId("lg-v");
+    v.textContent = res ? "PLATÍ" : "NEPLATÍ";
+    v.classList.toggle("yes", res);
+    byId("lg-rule").textContent = RULE[lg.op];
+    var h = "";
+    if(lg.op === "not"){
+      h = "<tr><th>mám tužku</th><th>NEMÁM tužku</th></tr>";
+      [true,false].forEach(function(a){
+        h += '<tr' + (a === lg.a ? ' class="cur"' : '') + '><td>' + yn(a) + '</td><td>' + (!a ? "platí" : "neplatí") + '</td></tr>';
+      });
+    }else{
+      h = "<tr><th>mám tužku</th><th>mám gumu</th><th>tužku " + (lg.op === "and" ? "A" : "NEBO") + " gumu</th></tr>";
+      [true,false].forEach(function(a){ [true,false].forEach(function(b){
+        h += '<tr' + (a === lg.a && b === lg.b ? ' class="cur"' : '') + '><td>' + yn(a) + '</td><td>' + yn(b) + '</td><td>' + (OPF[lg.op](a,b) ? "platí" : "neplatí") + '</td></tr>';
+      }); });
+    }
+    byId("lg-tt").innerHTML = h;
+  }
+  function lgCircuit(res){
+    var a = lg.a, b = lg.b, op = lg.op;
+    var Y = 40, LOW = 108, BOT = 176, LX = 50, RX = 440, out = [];
+    function wire(pts, live){
+      var d = "M" + pts.map(function(q){ return q[0] + " " + q[1]; }).join(" L");
+      out.push('<path class="wire' + (live ? " live" : "") + '" d="' + d + '"/>');
+      if(live) out.push('<path class="flow" d="' + d + '"/>');
+    }
+    function sw(x, y, closed, key, name, val){
+      var ex = closed ? x + 20 : x + 14, ey = closed ? y : y - 22;
+      out.push('<circle class="term" cx="' + (x - 20) + '" cy="' + y + '" r="5"/>');
+      out.push('<circle class="term" cx="' + (x + 20) + '" cy="' + y + '" r="5"/>');
+      out.push('<line class="lever" x1="' + (x - 20) + '" y1="' + y + '" x2="' + ex + '" y2="' + ey + '"/>');
+      out.push('<text class="swlab" x="' + x + '" y="' + (y + 27) + '">' + name + '</text>');
+      out.push('<text class="swsub" x="' + x + '" y="' + (y + 42) + '">' + val + '</text>');
+      out.push('<rect class="swhit" data-sw="' + key + '" x="' + (x - 32) + '" y="' + (y - 34) + '" width="64" height="82" rx="8"><title>Klikni a přepni vypínač</title></rect>');
+      out.push('<rect class="swring" x="' + (x - 32) + '" y="' + (y - 34) + '" width="64" height="82" rx="8"/>');
+    }
+    if(op === "and"){
+      wire([[LX,100],[LX,Y],[160,Y]], res); sw(180, Y, a, "a", "tužka", yn(a));
+      wire([[200,Y],[290,Y]], res); sw(310, Y, b, "b", "guma", yn(b));
+      wire([[330,Y],[RX,Y],[RX,56]], res);
+    }else if(op === "or"){
+      wire([[LX,100],[LX,Y],[120,Y]], res);
+      wire([[120,Y],[225,Y]], res && a); sw(245, Y, a, "a", "tužka", yn(a)); wire([[265,Y],[370,Y]], res && a);
+      wire([[120,Y],[120,LOW],[225,LOW]], res && b); sw(245, LOW, b, "b", "guma", yn(b)); wire([[265,LOW],[370,LOW],[370,Y]], res && b);
+      wire([[370,Y],[RX,Y],[RX,56]], res);
+    }else{
+      wire([[LX,100],[LX,Y],[225,Y]], res); sw(245, Y, !a, "a", "tužka", yn(a) + " → obráceně");
+      wire([[265,Y],[RX,Y],[RX,56]], res);
+    }
+    wire([[RX,138],[RX,BOT],[LX,BOT],[LX,114]], res);
+    out.push('<line class="bat" x1="' + (LX - 18) + '" y1="100" x2="' + (LX + 18) + '" y2="100" stroke-width="4"/>');
+    out.push('<line class="bat" x1="' + (LX - 10) + '" y1="114" x2="' + (LX + 10) + '" y2="114" stroke-width="8"/>');
+    out.push('<text class="batlab" x="' + (LX + 26) + '" y="104">+</text>');
+    out.push('<text class="batlab" x="' + (LX + 26) + '" y="122">baterie</text>');
+    out.push('<g class="cbulb' + (res ? " lit" : "") + '" transform="translate(' + (RX - 32) + ',40) rotate(180 32 49)">' + BULB_INNER + '</g>');
+    byId("lg-svg").innerHTML = out.join("");
+  }
+  byId("lg-svg").addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("[data-sw]") : null;
+    if(!t) return;
+    if(t.dataset.sw === "a") lg.a = !lg.a;
+    else if(lg.op !== "not") lg.b = !lg.b;
+    lgRender();
+  });
+  byId("lg-a").addEventListener("click", function(){ lg.a = !lg.a; lgRender(); });
+  byId("lg-b").addEventListener("click", function(){ lg.b = !lg.b; lgRender(); });
+  var opBtns = Array.prototype.slice.call(document.querySelectorAll("[data-op]"));
+  opBtns.forEach(function(b){
+    b.addEventListener("click", function(){ lg.op = b.dataset.op; segPress(opBtns, b); lgRender(); });
+  });
+  lgRender();
+
+  /* ================= výroky o penálu ================= */
+  var ITEMS = ["tužka","guma","pravítko","ořezávátko","fix","kružítko","lepidlo"];
+  function makePenal(){
+    var s = shuffle(ITEMS).slice(0, 6), present = {};
+    s.forEach(function(it, i){ present[it] = i < 3; });
+    return {items:shuffle(s), present:present};
+  }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function makeStmt(p, type){
+    var two = shuffle(p.items), x = two[0], y = two[1];
+    var px = p.present[x], py = p.present[y];
+    function jn(it){ return it + (p.present[it] ? " v penálu je" : " v penálu není"); }
+    var facts = cap(jn(x)) + ", " + jn(y) + ".";
+    if(type === "and") return {h:"V penálu je " + x + " <b>A</b> " + y + ".", v:px && py, why:facts + " Spojka A platí, jen když platí obě části."};
+    if(type === "or") return {h:"V penálu je " + x + " <b>NEBO</b> " + y + ".", v:px || py, why:facts + " Spojka NEBO platí, když platí aspoň jedna část."};
+    if(type === "not") return {h:"V penálu <b>NENÍ</b> " + x + ".", v:!px, why:cap(jn(x)) + ". NE obrací pravdivost."};
+    return {h:"V penálu je " + x + " <b>A NENÍ</b> " + y + ".", v:px && !py, why:facts + " Musí platit obě části: " + x + " tam je a zároveň " + y + " tam není."};
+  }
+  function renderPenal(box, p){
+    box.innerHTML = "";
+    p.items.forEach(function(it){
+      var s = document.createElement("span");
+      s.className = "pi " + (p.present[it] ? "yes" : "no");
+      s.innerHTML = '<i>' + (p.present[it] ? "JE" : "NENÍ") + '</i>' + esc(it);
+      box.appendChild(s);
+    });
+  }
+
+  var pq = {p:null, st:null, done:false, ok:0, all:0};
+  function pqNew(){
+    if(!pq.p || Math.random() < 0.35) pq.p = makePenal();
+    renderPenal(byId("pq-penal"), pq.p);
+    pq.st = makeStmt(pq.p, pick(["and","or","not","andnot"]));
+    byId("pq-stmt").innerHTML = pq.st.h;
+    pq.done = false;
+    byId("pq-yes").disabled = false; byId("pq-no").disabled = false;
+    setStatus("pq-status", "Platí, nebo neplatí?", "");
+  }
+  function pqAns(v){
+    if(pq.done) return;
+    pq.done = true; pq.all++;
+    var ok = (v === pq.st.v);
+    if(ok) pq.ok++;
+    byId("pq-yes").disabled = true; byId("pq-no").disabled = true;
+    setStatus("pq-status", (ok ? "Správně. " : "Tohle ne. ") + "Výrok " + (pq.st.v ? "platí" : "neplatí") + ". " + pq.st.why, ok ? "ok" : "err");
+    byId("pq-count").textContent = "Správně " + pq.ok + " z " + pq.all;
+  }
+  byId("pq-yes").addEventListener("click", function(){ pqAns(true); });
+  byId("pq-no").addEventListener("click", function(){ pqAns(false); });
+  byId("pq-next").addEventListener("click", pqNew);
+  pqNew();
+
+  /* ================= HODINA 2: psací stroj ================= */
+  function hex4(c){ var s = c.toString(16).toUpperCase(); while(s.length < 4) s = "0" + s; return s; }
+  function twRender(){
+    var box = byId("tw-tiles"), txt = byId("tw-in").value;
+    box.innerHTML = "";
+    Array.from(txt).forEach(function(ch){
+      var c = ch.codePointAt(0), ascii = c < 128;
+      var t = document.createElement("div");
+      t.className = "tile" + (ascii ? "" : " nonascii");
+      var shown = ch === " " ? '<span class="tile-ch sp">mezera</span>' : '<span class="tile-ch">' + esc(ch) + '</span>';
+      t.innerHTML = shown +
+        '<dl><dt>kód</dt><dd>' + c + '</dd><dt>Alt+X</dt><dd>' + hex4(c) + '</dd><dt>bity</dt><dd>' +
+        (c < 256 ? binStr(c, 8) : "víc než 1 bajt") + '</dd></dl>' +
+        (ascii ? "" : '<span class="flag">mimo ASCII</span>');
+      box.appendChild(t);
+    });
+  }
+  byId("tw-in").addEventListener("input", twRender);
+  twRender();
+
+  /* ================= tabulka a tajná zpráva ================= */
+  function renderTable(box){
+    box.innerHTML = "";
+    for(var c = 97; c <= 122; c++){
+      var d = document.createElement("div");
+      d.className = "ac";
+      d.innerHTML = "<b>" + String.fromCharCode(c) + "</b><span>" + c + "</span><small>" + hex4(c) + "</small>";
+      box.appendChild(d);
+    }
+  }
+  var WORDS = ["bit","bajt","kod","data","znak","heslo","sifra","robot","pixel","server","monitor","myska","disk","sit","web","klaves","mobil","tablet"];
+  var tz = {w:"", hex:false, solved:false, ok:0};
+  function tzCodes(){
+    var box = byId("tz-codes");
+    box.innerHTML = "";
+    Array.from(tz.w).forEach(function(ch){
+      var c = ch.charCodeAt(0), s = document.createElement("span");
+      s.className = "cc"; s.textContent = tz.hex ? hex4(c) : String(c);
+      box.appendChild(s);
+    });
+  }
+  function tzNew(){
+    var prev = tz.w;
+    do{ tz.w = pick(WORDS); }while(tz.w === prev);
+    tz.solved = false;
+    byId("tz-in").value = "";
+    tzCodes();
+    setStatus("tz-status", "Slovo má " + tz.w.length + " písmen.", "");
+  }
+  function tzCheck(){
+    if(tz.solved) return;
+    var a = byId("tz-in").value.trim().toLowerCase();
+    if(!a){ setStatus("tz-status", "Nejdřív napiš slovo.", "err"); return; }
+    if(a === tz.w){
+      tz.solved = true; tz.ok++;
+      setStatus("tz-status", "Správně, je to <b>" + tz.w + "</b>. Rozluštěno slov: " + tz.ok + ".", "ok");
+    }else{
+      setStatus("tz-status", "Ještě ne. Zkontroluj písmeno po písmenu podle tabulky.", "err");
+    }
+  }
+  var tzSeg = [byId("tz-dec"), byId("tz-hex")];
+  byId("tz-dec").addEventListener("click", function(){ tz.hex = false; segPress(tzSeg, this); tzCodes(); });
+  byId("tz-hex").addEventListener("click", function(){ tz.hex = true; segPress(tzSeg, this); tzCodes(); });
+  byId("tz-check").addEventListener("click", tzCheck);
+  onEnter(byId("tz-in"), tzCheck);
+  byId("tz-next").addEventListener("click", tzNew);
+  renderTable(byId("tz-tab"));
+  tzNew();
+
+  /* ================= zkratky a smajlíci ================= */
+  var ZK = [
+    {q:"BTW", full:"by the way", a:"mimochodem"},
+    {q:"FYI", full:"for your information", a:"pro tvou informaci"},
+    {q:"OMW", full:"on my way", a:"jsem na cestě"},
+    {q:"ASAP", full:"as soon as possible", a:"co nejdřív"},
+    {q:"THX", full:"thanks", a:"díky"},
+    {q:"4U", full:"for you", a:"pro tebe"},
+    {q:"BRB", full:"be right back", a:"hned jsem zpátky"},
+    {q:"IDK", full:"I don't know", a:"nevím"},
+    {q:"LOL", full:"laughing out loud", a:"nahlas se směju"},
+    {q:"IMHO", full:"in my humble opinion", a:"podle mého skromného názoru"}
+  ];
+  var SM = [
+    {q:":-)", a:"radost, úsměv"},
+    {q:":-(", a:"smutek"},
+    {q:";-)", a:"mrknutí, dělám si legraci"},
+    {q:":-D", a:"velký smích"},
+    {q:":-P", a:"vyplazený jazyk, škádlení"},
+    {q:":-O", a:"překvapení"},
+    {q:"<3", a:"srdce, mám tě rád"},
+    {q:":-/", a:"rozpaky, nejistota"}
+  ];
+  function poolOf(item){ return ZK.indexOf(item) >= 0 ? ZK : SM; }
+  function optionsFor(item){
+    var wrong = shuffle(poolOf(item).filter(function(x){ return x !== item; })).slice(0, 3).map(function(x){ return x.a; });
+    return shuffle([item.a].concat(wrong));
+  }
+  function explain(item){ return item.full ? item.q + " = " + item.full + " = " + item.a + "." : item.q + " znamená: " + item.a + "."; }
+  function renderOpts(box, item, onPick){
+    box.innerHTML = "";
+    optionsFor(item).forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = o;
+      b.addEventListener("click", function(){
+        var ok = (o === item.a);
+        Array.prototype.forEach.call(box.children, function(x){
+          x.disabled = true;
+          if(x.textContent === item.a) x.classList.add("right");
+        });
+        if(!ok) b.classList.add("wrongpick");
+        onPick(ok);
+      });
+      box.appendChild(b);
+    });
+  }
+  var zq = {item:null, ok:0, all:0};
+  function zqNew(){
+    var prev = zq.item;
+    do{ zq.item = pick(ZK.concat(SM)); }while(zq.item === prev);
+    byId("zq-q").textContent = zq.item.q;
+    setStatus("zq-status", ZK.indexOf(zq.item) >= 0 ? "Co znamená tahle zkratka?" : "Co vyjadřuje tenhle smajlík?", "");
+    renderOpts(byId("zq-opts"), zq.item, function(ok){
+      zq.all++; if(ok) zq.ok++;
+      setStatus("zq-status", (ok ? "Správně. " : "Tohle ne. ") + esc(explain(zq.item)), ok ? "ok" : "err");
+      byId("zq-count").textContent = "Správně " + zq.ok + " z " + zq.all;
+    });
+  }
+  byId("zq-next").addEventListener("click", zqNew);
+  zqNew();
+
+  /* ================= TEST ================= */
+  var TNAMES = ["Nastav číslo","Přečti číslo","Pravda, nebo nepravda?","Písmena a kódy","Zkratky a smajlíci"];
+  var T = {name:"", cls:"", scores:[0,0,0,0,0], step:-1, attempt:0};
+
+  function tSetup(desc, bodyHtml){
+    byId("t-title").textContent = "Úkol " + (T.step + 1) + " z 5 · " + TNAMES[T.step];
+    var sum = 0; for(var i = 0; i < T.step; i++) sum += T.scores[i];
+    byId("t-meta").textContent = "zatím " + sum + " b";
+    byId("t-desc").innerHTML = desc;
+    byId("t-body").innerHTML = bodyHtml;
+    tActions([]);
+  }
+  function tStatus(html, cls){ setStatus("t-status", html, cls); }
+  function tActions(list){
+    var box = byId("t-actions");
+    box.innerHTML = "";
+    list.forEach(function(a){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (a.primary ? " primary" : "") + (a.big ? " big" : "");
+      b.textContent = a.label;
+      b.addEventListener("click", a.fn);
+      box.appendChild(b);
+    });
+  }
+  function tFinish(points, html, cls){
+    T.scores[T.step] = points;
+    tStatus(html + "<br>Za tenhle úkol máš <b>" + points + " ze 4 bodů</b>.", cls);
+    tActions([{label: T.step < 4 ? "Další úkol" : "Zobrazit výsledek", primary:true, fn:tNext}]);
+  }
+  function rounds(total, ask){
+    // pomocník: vrátí funkci, kterou úkol zavolá po každé odpovědi
+    var i = 0, pts = 0;
+    function next(){ ask(i); }
+    function done(ok, msg, nextLabel){
+      if(ok) pts++;
+      i++;
+      if(i < total){
+        tStatus(msg, ok ? "ok" : "err");
+        tActions([{label:nextLabel, primary:true, fn:next}]);
+      }else{
+        tFinish(pts, msg, ok ? "ok" : "err");
+      }
+    }
+    return {start:next, done:done, idx:function(){ return i; }};
+  }
+
+  /* --- úkol 1: nastav číslo --- */
+  function task1(){
+    var targets = [rnd(3,15), rnd(16,63), rnd(64,200), rnd(129,255)];
+    tSetup("Klikáním rozsviť žárovky tak, aby dohromady daly zadané číslo. Pak dej Potvrdit. <strong>Počítá se první potvrzení.</strong>",
+      '<p class="t-q" id="t1-q"></p><div class="bits" id="t1-bits"></div><div class="sumline"><span>binárně <b id="t1-bin"></b></span></div>');
+    var bits = Bits(byId("t1-bits"), 8, function(v){ byId("t1-bin").textContent = binStr(v, 8); });
+    var r = rounds(4, function(i){
+      byId("t1-q").textContent = "Nastav číslo " + targets[i] + ".";
+      bits.lock(false); bits.set(0);
+      byId("t1-bin").textContent = binStr(0, 8);
+      tStatus("Číslo " + (i + 1) + " ze 4.", "");
+      tActions([{label:"Potvrdit", primary:true, fn:function(){
+        bits.lock(true);
+        var t = targets[i], ok = bits.val === t;
+        r.done(ok, ok ? "Správně. " + sumText(t, 8) + "."
+                      : "Tohle je číslo " + bits.val + ". Číslo " + t + " je " + binStr(t, 8) + ", protože " + sumText(t, 8) + ".", "Další číslo");
+      }}]);
+    });
+    r.start();
+  }
+
+  /* --- úkol 2: přečti číslo --- */
+  function task2(){
+    var vals = [rnd(3,15), rnd(16,63), rnd(64,127), rnd(128,255)];
+    tSetup("Sečti hodnoty nad rozsvícenými žárovkami a napiš výsledek jako obyčejné číslo. <strong>Počítá se první potvrzení.</strong>",
+      '<p class="t-q">Jaké číslo ukazují rozsvícené žárovky?</p><div class="bits" id="t2-bits"></div><div class="sumline"><span>binárně <b id="t2-bin"></b></span></div>' +
+      '<div class="ansbox"><label for="t2-in">Tvoje odpověď</label><input class="ans" id="t2-in" type="text" inputmode="numeric" autocomplete="off" placeholder="číslo"></div>');
+    var bits = Bits(byId("t2-bits"), 8, null);
+    bits.lock(true);
+    var input = byId("t2-in"), live = false, cur = 0;
+    function confirm(){
+      if(!live) return;
+      var raw = input.value.trim();
+      if(!/^\d+$/.test(raw)){ tStatus("Napiš do políčka číslo.", "err"); return; }
+      live = false; input.disabled = true;
+      var ok = Number(raw) === vals[cur];
+      r.done(ok, ok ? "Správně. " + sumText(vals[cur], 8) + "."
+                    : "Tohle ne. Správně je " + vals[cur] + ", protože " + sumText(vals[cur], 8) + ".", "Další číslo");
+    }
+    onEnter(input, confirm);
+    var r = rounds(4, function(i){
+      cur = i; live = true;
+      bits.set(vals[i]);
+      byId("t2-bin").textContent = binStr(vals[i], 8);
+      input.value = ""; input.disabled = false;
+      try{ input.focus({preventScroll:true}); }catch(e){}
+      tStatus("Číslo " + (i + 1) + " ze 4.", "");
+      tActions([{label:"Potvrdit", primary:true, fn:confirm}]);
+    });
+    r.start();
+  }
+
+  /* --- úkol 3: pravda, nebo nepravda --- */
+  function task3(){
+    var p = makePenal(), types = shuffle(["and","or","not","andnot"]);
+    tSetup("Podívej se, co je v penálu, a u každého výroku rozhodni, jestli platí. <strong>Počítá se první kliknutí.</strong>",
+      '<div class="penal" id="t3-penal"></div><p class="stmt" id="t3-stmt"></p>');
+    renderPenal(byId("t3-penal"), p);
+    var r = rounds(4, function(i){
+      var st = makeStmt(p, types[i]), answered = false;
+      byId("t3-stmt").innerHTML = st.h;
+      tStatus("Výrok " + (i + 1) + " ze 4.", "");
+      function ans(v){
+        if(answered) return;
+        answered = true;
+        var ok = (v === st.v);
+        r.done(ok, (ok ? "Správně. " : "Tohle ne. ") + "Výrok " + (st.v ? "platí" : "neplatí") + ". " + st.why, "Další výrok");
+      }
+      tActions([{label:"Pravda", big:true, fn:function(){ ans(true); }}, {label:"Nepravda", big:true, fn:function(){ ans(false); }}]);
+    });
+    r.start();
+  }
+
+  /* --- úkol 4: písmena a kódy --- */
+  var SHORT = ["bit","kod","web","sit","data","disk","znak","mys","bajt","pc"];
+  function task4(){
+    var kinds = ["dec","enc","dec","enc"], words = shuffle(SHORT).slice(0, 2);
+    var letters = shuffle("abcdefghijklmnoprstuvz".split("")).slice(0, 2);
+    tSetup("Používej tabulku dole. <strong>Počítá se první odpověď.</strong>",
+      '<p class="t-q" id="t4-q"></p><div id="t4-main" style="display:flex;flex-direction:column;gap:12px"></div><h3 class="minor">Tabulka malých písmen</h3><div class="atab" id="t4-tab"></div>');
+    renderTable(byId("t4-tab"));
+    var main = byId("t4-main");
+    var r = rounds(4, function(i){
+      var kind = kinds[i];
+      tStatus("Otázka " + (i + 1) + " ze 4.", "");
+      if(kind === "dec"){
+        var w = words[i === 0 ? 0 : 1], live = true;
+        byId("t4-q").textContent = "Rozlušti slovo. Každé číslo je jedno písmeno.";
+        main.innerHTML = '<div class="codes">' + Array.from(w).map(function(ch){ return '<span class="cc">' + ch.charCodeAt(0) + '</span>'; }).join("") +
+          '</div><div class="ansbox"><label for="t4-in">Tvoje odpověď</label><input class="ans" id="t4-in" type="text" autocomplete="off" placeholder="slovo"></div>';
+        var input = byId("t4-in");
+        function confirm(){
+          if(!live) return;
+          var a = input.value.trim().toLowerCase();
+          if(!a){ tStatus("Napiš do políčka slovo.", "err"); return; }
+          live = false; input.disabled = true;
+          var ok = a === w;
+          r.done(ok, ok ? "Správně, je to „" + w + "“." : "Tohle ne. Správně je „" + w + "“.", "Další otázka");
+        }
+        onEnter(input, confirm);
+        try{ input.focus({preventScroll:true}); }catch(e){}
+        tActions([{label:"Potvrdit", primary:true, fn:confirm}]);
+      }else{
+        var L = letters[i === 1 ? 0 : 1], code = L.charCodeAt(0);
+        var opts = [code];
+        while(opts.length < 4){
+          var o = code + pick([-2,-1,1,2,-3,3]);
+          if(o >= 97 && o <= 122 && opts.indexOf(o) < 0) opts.push(o);
+        }
+        byId("t4-q").textContent = "Jaký kód má písmeno „" + L + "“?";
+        main.innerHTML = '<div class="opts" id="t4-opts"></div>';
+        var box = byId("t4-opts");
+        shuffle(opts).forEach(function(o){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "opt"; b.textContent = o;
+          b.style.fontFamily = "var(--f-mono)"; b.style.fontSize = "20px";
+          b.addEventListener("click", function(){
+            Array.prototype.forEach.call(box.children, function(x){
+              x.disabled = true;
+              if(Number(x.textContent) === code) x.classList.add("right");
+            });
+            var ok = (o === code);
+            if(!ok) b.classList.add("wrongpick");
+            r.done(ok, ok ? "Správně, „" + L + "“ má kód " + code + "." : "Tohle ne. Písmeno „" + L + "“ má kód " + code + ".", "Další otázka");
+          });
+          box.appendChild(b);
+        });
+      }
+    });
+    r.start();
+  }
+
+  /* --- úkol 5: zkratky a smajlíci --- */
+  function task5(){
+    var qs = shuffle(ZK).slice(0, 2).concat(shuffle(SM).slice(0, 2));
+    tSetup("Vyber správný význam. <strong>Počítá se první kliknutí.</strong>",
+      '<p class="bigq" id="t5-q"></p><div class="opts" id="t5-opts"></div>');
+    var r = rounds(4, function(i){
+      var it = qs[i];
+      byId("t5-q").textContent = it.q;
+      tStatus((ZK.indexOf(it) >= 0 ? "Co znamená tahle zkratka?" : "Co vyjadřuje tenhle smajlík?") + " Otázka " + (i + 1) + " ze 4.", "");
+      renderOpts(byId("t5-opts"), it, function(ok){
+        r.done(ok, (ok ? "Správně. " : "Tohle ne. ") + esc(explain(it)), "Další otázka");
+      });
+    });
+    r.start();
+  }
+
+  var TASKS = [task1, task2, task3, task4, task5];
+  function lockTabs(on){ ["tab-bin","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
+  function tNext(){
+    T.step++;
+    if(T.step >= TASKS.length){ showResult(); return; }
+    TASKS[T.step]();
+    byId("test-task").scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+  }
+  function two(n){ return (n < 10 ? "0" : "") + n; }
+  function code(str){
+    var h = 5381;
+    for(var i = 0; i < str.length; i++){ h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; }
+    var c = ("000000" + h.toString(36).toUpperCase()).slice(-6);
+    return c.slice(0,3) + "-" + c.slice(3);
+  }
+  var RES = null, DL = null;
+  function showResult(){
+    lockTabs(false);
+    byId("test-task").hidden = true;
+    byId("test-result").hidden = false;
+    var d = new Date();
+    var when = d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() + " " + two(d.getHours()) + ":" + two(d.getMinutes());
+    var total = T.scores.reduce(function(a, b){ return a + b; }, 0);
+    var sub = T.cls + " · " + when + " · pokus č. " + T.attempt;
+    byId("res-name").textContent = T.name;
+    byId("res-sub").textContent = sub;
+    var rows = byId("res-rows");
+    rows.innerHTML = "";
+    TNAMES.forEach(function(nm, i){
+      var a = document.createElement("span"); a.textContent = (i + 1) + ". " + nm;
+      var b = document.createElement("b"); b.textContent = T.scores[i] + " / 4";
+      rows.appendChild(a); rows.appendChild(b);
+    });
+    byId("res-total").textContent = total;
+    var cd = code([T.name, T.cls, T.scores.join(""), T.attempt, when, "kod-6r"].join("|"));
+    byId("res-code").textContent = cd;
+    RES = {name:T.name, sub:sub, scores:T.scores.slice(), total:total, code:cd};
+    byId("dl-status").hidden = true;
+    byId("test-result").scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+  }
+  var PASS_HASH = "201bc5182fe688140b9778836791be55e573ac3d7558d21f9511355f618a4639";
+  function normPass(v){
+    var x = v.toLowerCase().trim();
+    if(x.normalize) x = x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return x.replace(/\s+/g, "");
+  }
+  function gateMsg(text, cls){
+    var g = byId("t-gate-status");
+    g.hidden = false; g.className = "status" + (cls ? " " + cls : ""); g.textContent = text;
+  }
+  function unlock(){
+    var v = normPass(byId("t-pass").value);
+    if(!v){ gateMsg("Napiš heslo.", "err"); return; }
+    if(!(window.crypto && window.crypto.subtle && window.TextEncoder)){ gateMsg("Tenhle prohlížeč heslo neověří. Zavolej učitele.", "err"); return; }
+    window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)).then(function(buf){
+      var h = Array.prototype.map.call(new Uint8Array(buf), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+      if(h === PASS_HASH){
+        byId("test-gate").hidden = true;
+        byId("test-start").hidden = false;
+        try{ byId("t-name").focus({preventScroll:true}); }catch(e){}
+      }else{
+        gateMsg("Tohle heslo nesedí. Zkontroluj, jak ho učitel napsal.", "err");
+      }
+    }, function(){ gateMsg("Heslo se nepodařilo ověřit. Zavolej učitele.", "err"); });
+  }
+  byId("t-unlock").addEventListener("click", unlock);
+  onEnter(byId("t-pass"), unlock);
+
+  byId("t-start").addEventListener("click", function(){
+    var name = byId("t-name").value.trim(), cls = byId("t-class").value.trim();
+    var st = byId("t-start-status");
+    if(name.length < 5 || name.indexOf(" ") < 0 || !cls){
+      st.hidden = false; st.className = "status err";
+      st.textContent = "Vyplň celé jméno a příjmení i třídu. Bez nich nepůjde výsledek odevzdat.";
+      return;
+    }
+    st.hidden = true;
+    var n = 0;
+    try{ n = parseInt(window.localStorage.getItem("kodovaci-dilna-pokusy") || "0", 10) || 0; }catch(e){}
+    n++;
+    try{ window.localStorage.setItem("kodovaci-dilna-pokusy", String(n)); }catch(e){}
+    T = {name:name, cls:cls, scores:[0,0,0,0,0], step:-1, attempt:n};
+    lockTabs(true);
+    byId("test-start").hidden = true;
+    byId("test-result").hidden = true;
+    byId("test-task").hidden = false;
+    tNext();
+  });
+  byId("t-again").addEventListener("click", function(){
+    byId("test-result").hidden = true;
+    byId("test-start").hidden = false;
+  });
+
+  /* --- výsledek jako obrázek --- */
+  function cardCanvas(r){
+    var W = 600, H = 400, k = 2;
+    var c = document.createElement("canvas");
+    c.width = W * k; c.height = H * k;
+    var g = c.getContext("2d");
+    g.scale(k, k);
+    var INK = "#141a2e", MUT = "#5a6178", LINE = "#cfd4e2";
+    var DISP = '"Chivo","Segoe UI",system-ui,sans-serif';
+    var BODY = '"Source Sans 3","Segoe UI",system-ui,sans-serif';
+    var MONO = '"JetBrains Mono",Consolas,monospace';
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(11, 11, W - 22, H - 22);
+    var L = 34, R = W - 34;
+    g.textBaseline = "alphabetic";
+    g.fillStyle = MUT; g.font = "600 12px " + MONO;
+    g.fillText("KÓDOVACÍ DÍLNA  ·  TEST KÓDOVÁNÍ DAT", L, 46);
+    var size = 28;
+    g.fillStyle = INK;
+    do{ g.font = "700 " + size + "px " + DISP; size--; }while(g.measureText(r.name).width > R - L && size > 14);
+    g.fillText(r.name, L, 84);
+    g.fillStyle = MUT; g.font = "400 13px " + MONO;
+    g.fillText(r.sub, L, 108);
+    function rule(y){ g.strokeStyle = LINE; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); }
+    rule(126);
+    TNAMES.forEach(function(nm, i){
+      var y = 154 + i * 27;
+      g.fillStyle = INK; g.textAlign = "left"; g.font = "400 16px " + BODY;
+      g.fillText((i + 1) + ". " + nm, L, y);
+      g.textAlign = "right"; g.font = "600 15px " + MONO;
+      g.fillText(r.scores[i] + " / 4", R, y);
+    });
+    rule(282);
+    g.textAlign = "left"; g.fillStyle = INK; g.font = "700 46px " + DISP;
+    var t = String(r.total);
+    g.fillText(t, L, 348);
+    var tw = g.measureText(t).width;
+    g.fillStyle = MUT; g.font = "600 19px " + DISP;
+    g.fillText(" / 20 b", L + tw + 2, 348);
+    g.textAlign = "right"; g.font = "400 12px " + MONO;
+    g.fillText("kontrolní kód", R, 322);
+    g.fillStyle = INK; g.font = "600 19px " + MONO;
+    g.fillText(r.code, R, 348);
+    return c;
+  }
+  function slug(str){
+    var out = str.toLowerCase();
+    if(out.normalize) out = out.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    return out.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "zak";
+  }
+  function dlStatus(text, cls){
+    var s = byId("dl-status");
+    s.hidden = false; s.className = "status" + (cls ? " " + cls : ""); s.textContent = text;
+  }
+  if(window.claude && typeof window.claude.use === "function"){
+    window.claude.use("downloads").then(function(ns){
+      if(!ns) return;
+      DL = ns;
+      byId("dl-row").hidden = false;
+      byId("howto-dl").hidden = false;
+      byId("shot-lead").textContent = "Kdyby stahování nešlo:";
+    }).catch(function(){});
+  }
+  byId("t-dl").addEventListener("click", function(){
+    if(!DL || !RES) return;
+    var btn = byId("t-dl");
+    btn.disabled = true;
+    cardCanvas(RES).toBlob(function(blob){
+      if(!blob){ btn.disabled = false; dlStatus("Obrázek se nepodařilo vytvořit. Použij výstřižek podle návodu níž.", "err"); return; }
+      DL.save({filename:"test-kodovani-" + slug(RES.name) + ".png", data:blob}).then(function(){
+        btn.disabled = false;
+        dlStatus("Obrázek je uložený. Najdeš ho ve složce Stažené soubory, odtud ho nahraj do zadání v Teams.", "ok");
+      }).catch(function(err){
+        btn.disabled = false;
+        var c = err && err.code;
+        if(c === "declined") dlStatus("Uložení nebylo potvrzeno. Klikni na Stáhnout obrázek znovu a uložení potvrď.", "err");
+        else if(c === "rate_limited") dlStatus("Chvilku počkej a zkus to znovu.", "err");
+        else dlStatus("Stažení se tady nepovedlo. Použij výstřižek podle návodu níž.", "err");
+      });
+    }, "image/png");
+  });
+})();
+</script>
+
+</body></html>
