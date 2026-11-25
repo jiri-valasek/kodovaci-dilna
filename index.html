@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><meta name="claude:viewport-fit-sides" content="cover">
 <title>Kódovací dílna</title>
 <meta property="og:title" content="Kódovací dílna">
 <meta property="og:description" content="Nuly a jedničky, logické spojky a písmena jako čísla. Trénink i test pro 6. ročník.">
@@ -202,6 +201,45 @@ details.more[open] summary{border-bottom:1px solid var(--line)}
 .bigrow b{font-weight:600;overflow-wrap:anywhere;min-width:0}
 .story{border-left:4px solid var(--lamp-edge);padding:2px 0 2px 12px}
 
+/* ---------- úvod ---------- */
+.intro-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.intro-grid > *{min-width:0}
+.toggle-scene{display:flex;align-items:center;gap:18px;background:var(--surface-2);border-radius:12px;padding:16px 20px;flex:0 0 auto}
+.wallsw{width:64px;height:96px;border-radius:10px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0}
+.wallsw span{display:block;width:30px;height:56px;border-radius:6px;background:var(--surface-2);border:2px solid var(--glass-edge);position:relative}
+.wallsw span::after{content:"";position:absolute;left:3px;right:3px;height:22px;border-radius:4px;background:var(--muted);bottom:3px;transition:bottom .15s}
+.wallsw[aria-pressed="true"] span::after{bottom:27px;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.wallsw span::after{transition:none}}
+.toggle-scene .bulb{width:72px;max-width:72px}
+.bigdigit{font-family:var(--f-mono);font-weight:600;font-size:56px;line-height:1;min-width:44px;text-align:center;color:var(--muted)}
+.bigdigit.on{color:var(--accent)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.pair{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:15px}
+.pair span{padding:4px 11px;white-space:nowrap}
+.pair span:first-child{background:var(--lamp);color:var(--on-lamp);font-weight:600}
+.pair span:last-child{background:var(--surface)}
+.pair i{font-style:normal;font-family:var(--f-mono);font-size:12px;opacity:.75;margin-left:5px}
+.window{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--surface-2);border-radius:12px;padding:16px 18px}
+.torches{display:flex;gap:10px}
+.torch{display:flex;flex-direction:column;align-items:center;gap:5px;background:transparent;border:0;padding:4px;border-radius:10px;cursor:pointer;font:inherit;color:var(--fg)}
+.torch:hover{background:var(--surface)}
+.torch .bulb{width:52px;max-width:52px}
+.torch small{font-family:var(--f-mono);font-size:14px;font-weight:600}
+.msgout{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.msgout .code{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.msgout .text{font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.2}
+.codebook{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.cbk{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface);font-size:15px;min-width:0}
+.cbk.now{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cbk .dots{flex:none}
+.vq{font-family:var(--f-display);font-weight:600;font-size:25px;margin:0;background:var(--surface-2);border-radius:10px;padding:18px;text-align:center;text-wrap:balance}
+.vbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.vbtns .btn{font-size:16px;padding:12px}
+.vbtns .btn.right{border-color:var(--good);color:var(--good);background:transparent}
+.vbtns .btn.wrongpick{border-color:var(--bad);color:var(--bad);background:transparent}
+.bridge{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:2px solid var(--accent);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.bridge p{margin:0;max-width:62ch}
+
 /* ---------- logika ---------- */
 .switches{display:flex;flex-wrap:wrap;gap:10px}
 .sw{display:flex;align-items:center;gap:12px;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
@@ -311,13 +349,74 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   </div>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="true">1 · Nuly a jedničky</button>
+    <button class="tab" role="tab" id="tab-intro" aria-controls="p-intro" aria-selected="true">Úvod</button>
+    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="false">1 · Nuly a jedničky</button>
     <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">2 · Písmena jako čísla</button>
     <button class="tab" role="tab" id="tab-test" aria-controls="p-test" aria-selected="false">Test</button>
   </div>
 
   <!-- ================= HODINA 1 ================= -->
-  <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin">
+  <section class="panel" id="p-intro" role="tabpanel" aria-labelledby="tab-intro">
+
+    <div class="card">
+      <h2>Počítač zná jen dvě slova</h2>
+      <p class="task">Uvnitř počítače jsou miliardy maličkých vypínačů. Každý umí jen dvě věci: <strong>proud teče</strong>, nebo <strong>proud neteče</strong>. Pro zjednodušení tomu říkáme <strong>1</strong> a <strong>0</strong>. Nic jiného počítač nezná. Zkus cvaknout vypínačem.</p>
+      <div class="intro-grid">
+        <div class="toggle-scene">
+          <button class="wallsw" type="button" id="in-sw" aria-pressed="false" aria-label="Vypínač"><span></span></button>
+          <div id="in-bulbwrap"></div>
+          <div class="bigdigit" id="in-digit">0</div>
+        </div>
+        <p class="task" id="in-say" style="flex:1 1 240px">Žárovka nesvítí. Počítač by si zapsal <strong>0</strong>.</p>
+      </div>
+      <p class="task">Takových věcí se dvěma stavy je kolem tebe spousta:</p>
+      <div class="pairs">
+        <span class="pair"><span>zapnuto<i>1</i></span><span>vypnuto<i>0</i></span></span>
+        <span class="pair"><span>ano<i>1</i></span><span>ne<i>0</i></span></span>
+        <span class="pair"><span>pravda<i>1</i></span><span>nepravda<i>0</i></span></span>
+        <span class="pair"><span>zelený panáček<i>1</i></span><span>červený panáček<i>0</i></span></span>
+        <span class="pair"><span>čárka<i>1</i></span><span>tečka<i>0</i></span></span>
+        <span class="pair"><span>dveře otevřené<i>1</i></span><span>zavřené<i>0</i></span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tajná domluva přes okno</h2>
+      <p class="task">Bydlíš naproti kamarádovi a večer si chcete posílat zprávy baterkami. Jedna baterka umí jen svítí/nesvítí, takže řekne jen dvě věci. Co když vezmete víc baterek? Klikáním je rozsviť a sleduj, kolik zpráv najednou zvládnete.</p>
+      <div class="segs" role="group" aria-label="Počet baterek">
+        <button class="sg" type="button" data-torches="1" aria-pressed="false">1 baterka</button>
+        <button class="sg" type="button" data-torches="2" aria-pressed="true">2 baterky</button>
+        <button class="sg" type="button" data-torches="3" aria-pressed="false">3 baterky</button>
+      </div>
+      <div class="window">
+        <div class="torches" id="tr-torches"></div>
+        <div class="msgout"><span class="code" id="tr-code"></span><span class="text" id="tr-text"></span></div>
+      </div>
+      <h3 class="minor" id="tr-booktitle"></h3>
+      <div class="codebook" id="tr-book"></div>
+      <p class="note" id="tr-moral"></p>
+    </div>
+
+    <div class="card">
+      <h2>Může mít věta logiku?</h2>
+      <p class="task">Některým větám jde říct <strong>pravda</strong>, nebo <strong>nepravda</strong>. Takové větě se říká <strong>výrok</strong>. Otázce, rozkazu nebo pozdravu pravdu ani nepravdu říct nejde, takže to výroky nejsou. A názor taky ne, protože každý to vidí jinak.</p>
+      <p class="vq" id="vq-q"></p>
+      <div class="vbtns" id="vq-btns">
+        <button class="btn" type="button" data-v="t">Výrok – je to pravda</button>
+        <button class="btn" type="button" data-v="f">Výrok – je to nepravda</button>
+        <button class="btn" type="button" data-v="n">Není to výrok</button>
+      </div>
+      <div class="status" id="vq-status" aria-live="polite"></div>
+      <div class="row"><button class="btn" type="button" id="vq-next">Další věta</button><span class="t-meta" id="vq-count"></span></div>
+      <div class="bridge">
+        <p><strong>A teď to hlavní:</strong> pravda a nepravda jsou zase jen dva stavy, 1 a 0. Proto si s výroky počítač poradí. Výroky jde navíc spojovat slovíčky A, NEBO a NE. Tomu se říká logika a v další záložce ji uvidíš jako elektrický obvod.</p>
+        <button class="btn primary" type="button" id="in-go">Pokračovat: Nuly a jedničky</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin" hidden>
 
     <div class="card">
       <h2>Bajt na stole</h2>
@@ -553,7 +652,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   }
 
   /* ================= záložky ================= */
-  var tabs = [["tab-bin","p-bin"],["tab-txt","p-txt"],["tab-test","p-test"]];
+  var tabs = [["tab-intro","p-intro"],["tab-bin","p-bin"],["tab-txt","p-txt"],["tab-test","p-test"]];
   tabs.forEach(function(pair){
     byId(pair[0]).addEventListener("click", function(){
       tabs.forEach(function(p){
@@ -577,6 +676,109 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
     '<rect class="base" x="22" y="2" width="20" height="19" rx="2.5"/>' +
     '<line class="bl" x1="22" y1="8" x2="42" y2="8"/><line class="bl" x1="22" y1="14" x2="42" y2="14"/>';
   var BULB_SVG = '<svg class="bulb" viewBox="0 0 64 98" aria-hidden="true">' + BULB_INNER + '</svg>';
+
+  /* ================= ÚVOD ================= */
+  var inOn = false;
+  byId("in-bulbwrap").innerHTML = BULB_SVG;
+  function inRender(){
+    byId("in-sw").setAttribute("aria-pressed", inOn ? "true" : "false");
+    byId("in-bulbwrap").classList.toggle("lit", inOn);
+    var d = byId("in-digit");
+    d.textContent = inOn ? "1" : "0";
+    d.classList.toggle("on", inOn);
+    byId("in-say").innerHTML = inOn ? "Proud teče, žárovka svítí. Počítač by si zapsal <strong>1</strong>." : "Žárovka nesvítí. Počítač by si zapsal <strong>0</strong>.";
+  }
+  byId("in-sw").addEventListener("click", function(){ inOn = !inOn; inRender(); });
+  inRender();
+
+  var BOOK = {
+    1:["Nejdu ven","Jdu ven"],
+    2:["Nic se neděje","Jdu ven","Pojď ke mně","Pozor, rodiče!"],
+    3:["Nic se neděje","Jdu ven","Pojď ke mně","Pozor, rodiče!","Máš úkol z matiky?","Pojď hrát fotbal","Jdu spát, dobrou","Zítra jdeme na výlet"]
+  };
+  var tr = {n:2, val:0};
+  function trRender(){
+    var box = byId("tr-torches"); box.innerHTML = "";
+    for(var i = tr.n - 1; i >= 0; i--){
+      var on = (tr.val >> i) & 1, b = document.createElement("button");
+      b.type = "button"; b.className = "torch" + (on ? " lit" : ""); b.dataset.i = i;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", "Baterka " + (tr.n - i) + ": " + (on ? "svítí" : "nesvítí"));
+      b.innerHTML = BULB_SVG + "<small>" + on + "</small>";
+      b.addEventListener("click", function(ev){ tr.val ^= (1 << Number(ev.currentTarget.dataset.i)); trRender(); });
+      box.appendChild(b);
+    }
+    byId("tr-code").textContent = "baterky: " + binStr(tr.val, tr.n);
+    byId("tr-text").textContent = "„" + BOOK[tr.n][tr.val] + "“";
+    var count = 1 << tr.n;
+    byId("tr-booktitle").textContent = "Vaše tabulka zpráv · " + count + " možností";
+    var book = byId("tr-book"); book.innerHTML = "";
+    BOOK[tr.n].forEach(function(msg, v){
+      var r = document.createElement("div"), dots = "";
+      for(var j = tr.n - 1; j >= 0; j--) dots += '<span class="dot' + ((v >> j) & 1 ? " on" : "") + '"></span>';
+      r.className = "cbk" + (v === tr.val ? " now" : "");
+      r.innerHTML = '<span class="dots">' + dots + '</span><span>' + esc(msg) + '</span>';
+      book.appendChild(r);
+    });
+    var moral = {
+      1:"Jedna baterka = jen 2 zprávy. Na víc než „jdu / nejdu“ to nestačí.",
+      2:"Dvě baterky = 4 zprávy. Přidáním jedné baterky se počet zpráv zdvojnásobil.",
+      3:"Tři baterky = 8 zpráv. Počítač to dělá úplně stejně, jen místo baterek má bity. S 8 bity zvládne 256 různých „zpráv“, třeba všechna písmena abecedy."
+    };
+    byId("tr-moral").textContent = moral[tr.n];
+  }
+  var trBtns = Array.prototype.slice.call(document.querySelectorAll("[data-torches]"));
+  trBtns.forEach(function(b){
+    b.addEventListener("click", function(){ tr.n = Number(b.dataset.torches); tr.val = 0; segPress(trBtns, b); trRender(); });
+  });
+
+  var VQ = [
+    {q:"Praha je hlavní město Česka.", v:"t", why:"Dá se ověřit a platí."},
+    {q:"Pes má šest nohou.", v:"f", why:"Dá se ověřit, jen to neplatí. I nepravdivá věta je výrok."},
+    {q:"Zavři okno!", v:"n", why:"To je rozkaz. Nedá se říct, jestli je pravdivý."},
+    {q:"Kolik je hodin?", v:"n", why:"To je otázka. Pravdu ani nepravdu jí říct nejde."},
+    {q:"2 + 2 = 5", v:"f", why:"Je to výrok, jen nepravdivý. 2 + 2 je 4."},
+    {q:"Týden má sedm dní.", v:"t", why:"Platí, takže je to pravdivý výrok."},
+    {q:"Pizza je nejlepší jídlo na světě.", v:"n", why:"To je názor. Každý to vidí jinak, takže pravdu ani nepravdu říct nejde."},
+    {q:"Ahoj, jak se máš?", v:"n", why:"Pozdrav a otázka. Výrok to není."},
+    {q:"Slunce obíhá kolem Země.", v:"f", why:"Je to výrok, ale nepravdivý. Ve skutečnosti Země obíhá kolem Slunce."},
+    {q:"V jednom bajtu je 8 bitů.", v:"t", why:"Platí. To se dozvíš v další záložce."},
+    {q:"Pavouk má osm nohou.", v:"t", why:"Platí, takže je to pravdivý výrok."},
+    {q:"Udělej si úkol.", v:"n", why:"To je rozkaz (pokyn), ne výrok."}
+  ];
+  var VLAB = {t:"pravdivý výrok", f:"nepravdivý výrok", n:"není to výrok"};
+  var vq = {order:shuffle(VQ), i:0, done:false, ok:0, all:0};
+  function vqNew(){
+    if(vq.i >= vq.order.length){ vq.order = shuffle(VQ); vq.i = 0; }
+    var it = vq.order[vq.i];
+    byId("vq-q").textContent = "„" + it.q + "“";
+    vq.done = false;
+    Array.prototype.forEach.call(byId("vq-btns").children, function(b){ b.disabled = false; b.classList.remove("right","wrongpick"); });
+    setStatus("vq-status", "Je to výrok? A pokud ano, je pravdivý?", "");
+  }
+  Array.prototype.forEach.call(byId("vq-btns").children, function(b){
+    b.addEventListener("click", function(){
+      if(vq.done) return;
+      vq.done = true; vq.all++;
+      var it = vq.order[vq.i], ok = (b.dataset.v === it.v);
+      if(ok) vq.ok++;
+      Array.prototype.forEach.call(byId("vq-btns").children, function(x){
+        x.disabled = true;
+        if(x.dataset.v === it.v) x.classList.add("right");
+      });
+      if(!ok) b.classList.add("wrongpick");
+      setStatus("vq-status", (ok ? "Správně. " : "Tohle ne, je to " + VLAB[it.v] + ". ") + esc(it.why), ok ? "ok" : "err");
+      byId("vq-count").textContent = "Správně " + vq.ok + " z " + vq.all;
+      vq.i++;
+    });
+  });
+  byId("vq-next").addEventListener("click", vqNew);
+  trRender();
+  vqNew();
+  byId("in-go").addEventListener("click", function(){
+    byId("tab-bin").click();
+    byId("tab-bin").scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+  });
 
   /* ================= bity ================= */
   function Bits(box, n, onChange){
@@ -1301,7 +1503,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   }
 
   var TASKS = [task1, task2, task3, task4, task5];
-  function lockTabs(on){ ["tab-bin","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
+  function lockTabs(on){ ["tab-intro","tab-bin","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
   function tNext(){
     T.step++;
     if(T.step >= TASKS.length){ showResult(); return; }
@@ -1476,5 +1678,4 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   });
 })();
 </script>
-
 </body></html>
