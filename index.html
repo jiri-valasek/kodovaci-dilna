@@ -201,6 +201,46 @@ details.more[open] summary{border-bottom:1px solid var(--line)}
 .bigrow b{font-weight:600;overflow-wrap:anywhere;min-width:0}
 .story{border-left:4px solid var(--lamp-edge);padding:2px 0 2px 12px}
 
+/* ---------- počítadlo ---------- */
+.ctwrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.ctwrap .bits{--n:4;flex:1 1 300px;max-width:420px}
+.ctnum{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ctdec{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.ctbin{font-family:var(--f-mono);font-size:22px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- sčítačka ---------- */
+.alu-scroll{overflow-x:auto}
+.alu{display:grid;grid-template-columns:76px repeat(5,minmax(40px,1fr)) 78px;gap:4px 6px;align-items:center;max-width:620px;min-width:340px}
+.alu .lab{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--muted)}
+.alu .hd{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--muted);text-align:center;border:1px solid var(--line);border-radius:999px;padding:2px 0;background:var(--surface)}
+.alu .hd.ovh{border-color:var(--bad);color:var(--bad);font-size:11px}
+.alu .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;padding:3px 0;min-height:30px;background:transparent;border:0;font:inherit;color:var(--fg)}
+.alu button.cell{cursor:pointer}
+.alu button.cell:hover{background:var(--surface-2)}
+.alu .cell .bulb{width:100%;max-width:38px}
+.alu .cell small{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--muted)}
+.alu .cell.lit small{color:var(--accent)}
+.alu .col-cur{background:var(--accent-soft)}
+.alu .carry{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lamp);border:2px solid var(--lamp-edge);color:var(--on-lamp);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.alu .sep{grid-column:1 / -1;height:3px;border-radius:2px;background:var(--fg);opacity:.6}
+.alu .dec{font-family:var(--f-mono);font-size:16px;font-weight:600;text-align:right;white-space:nowrap}
+.alu .ovf.lit .glass{fill:var(--bad);stroke:var(--bad)}
+.alu .ovf.lit{filter:none}
+
+/* ---------- pixelový obrázek ---------- */
+.px-scroll{overflow-x:auto}
+.pxboard{display:grid;gap:3px;align-items:center;width:max-content;max-width:100%;--px:clamp(26px,7.2vw,42px)}
+.pxboard .num{font-family:var(--f-mono);font-size:15px;font-weight:600;text-align:right;padding-right:8px;white-space:nowrap}
+.pxboard .hv{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--muted);text-align:center}
+.pxboard .px{width:var(--px);height:var(--px);border-radius:4px;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0}
+.pxboard .px:hover{border-color:var(--accent)}
+.pxboard .px.on{background:var(--fg);border-color:var(--fg)}
+.pxboard .mark{font-family:var(--f-mono);font-size:16px;font-weight:700;color:var(--good);width:26px;text-align:center}
+.pxboard .row-ok .num{color:var(--good)}
+.pxboard.done .px{cursor:default;border-color:transparent;border-radius:2px}
+.pxboard.done .px.on{background:var(--pxc);border-color:var(--pxc)}
+.pxboard.done .px:not(.on){background:var(--surface-2)}
+
 /* ---------- úvod ---------- */
 .intro-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .intro-grid > *{min-width:0}
@@ -350,8 +390,9 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-intro" aria-controls="p-intro" aria-selected="true">Úvod</button>
-    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="false">1 · Nuly a jedničky</button>
-    <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">2 · Písmena jako čísla</button>
+    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="false">1 · Binární soustava</button>
+    <button class="tab" role="tab" id="tab-log" aria-controls="p-log" aria-selected="false">2 · Výroková logika</button>
+    <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">3 · Písmena jako čísla</button>
     <button class="tab" role="tab" id="tab-test" aria-controls="p-test" aria-selected="false">Test</button>
   </div>
 
@@ -395,28 +436,33 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       <h3 class="minor" id="tr-booktitle"></h3>
       <div class="codebook" id="tr-book"></div>
       <p class="note" id="tr-moral"></p>
-    </div>
-
-    <div class="card">
-      <h2>Může mít věta logiku?</h2>
-      <p class="task">Některým větám jde říct <strong>pravda</strong>, nebo <strong>nepravda</strong>. Takové větě se říká <strong>výrok</strong>. Otázce, rozkazu nebo pozdravu pravdu ani nepravdu říct nejde, takže to výroky nejsou. A názor taky ne, protože každý to vidí jinak.</p>
-      <p class="vq" id="vq-q"></p>
-      <div class="vbtns" id="vq-btns">
-        <button class="btn" type="button" data-v="t">Výrok – je to pravda</button>
-        <button class="btn" type="button" data-v="f">Výrok – je to nepravda</button>
-        <button class="btn" type="button" data-v="n">Není to výrok</button>
-      </div>
-      <div class="status" id="vq-status" aria-live="polite"></div>
-      <div class="row"><button class="btn" type="button" id="vq-next">Další věta</button><span class="t-meta" id="vq-count"></span></div>
       <div class="bridge">
-        <p><strong>A teď to hlavní:</strong> pravda a nepravda jsou zase jen dva stavy, 1 a 0. Proto si s výroky počítač poradí. Výroky jde navíc spojovat slovíčky A, NEBO a NE. Tomu se říká logika a v další záložce ji uvidíš jako elektrický obvod.</p>
-        <button class="btn primary" type="button" id="in-go">Pokračovat: Nuly a jedničky</button>
+        <p><strong>Přesně takhle to dělá počítač.</strong> Místo baterek má bity a místo tabulky zpráv čísla. Pojď se podívat, jak z žárovek poskládá čísla, jak s nimi počítá a jak z nich nakreslí obrázek.</p>
+        <button class="btn primary" type="button" id="in-go">Pokračovat: Binární soustava</button>
       </div>
     </div>
 
   </section>
 
   <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin" hidden>
+
+    <div class="card">
+      <h2>Počítadlo: jak počítač počítá do 15</h2>
+      <p class="task">Mačkej <strong>+1</strong> a sleduj žárovky. Pozor na chvíli, kdy se jich víc přepne najednou. Je to stejné jako tachometr v autě: z 0999 je najednou 1000.</p>
+      <div class="ctwrap">
+        <div class="bits" id="ct-bits"></div>
+        <div class="ctnum"><span class="ctdec" id="ct-dec">0</span><span class="ctbin" id="ct-bin">0000</span></div>
+      </div>
+      <div class="row">
+        <button class="btn primary big" type="button" id="ct-plus">+1</button>
+        <button class="btn" type="button" id="ct-auto">Počítat samo</button>
+        <button class="btn ghost" type="button" id="ct-reset">Vynulovat</button>
+      </div>
+      <div class="status" id="ct-status" aria-live="polite"></div>
+      <h3 class="minor">Co už jsme napočítali</h3>
+      <div class="combos" id="ct-log" style="--cw:110px"></div>
+      <p class="note">Všimni si vzoru: pravá žárovka se přepne při každém kroku, druhá každé dva kroky, třetí každé čtyři a levá každých osm.</p>
+    </div>
 
     <div class="card">
       <h2>Bajt na stole</h2>
@@ -484,6 +530,52 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
           <p class="story"><strong>Gangnam Style (2014)</strong> bylo první video, které rozbilo počítadlo zhlédnutí na YouTube. Počítadlo bylo 32bitové a jeden bit si nechávalo na znaménko minus, takže zvládlo nejvýš 2&nbsp;147&nbsp;483&nbsp;647. Video ho překonalo a YouTube muselo přejít na 64 bitů.</p>
         </div>
       </details>
+    </div>
+
+    <div class="card">
+      <h2>4bitový procesor: sčítačka</h2>
+      <p class="task">Takhle počítá procesor uvnitř počítače. Kliknutím na žárovky nastav dvě čísla <strong>A</strong> a <strong>B</strong>. Pak dej <strong>Krok</strong> a procesor je sečte sloupec po sloupci zprava, úplně jako písemné sčítání. Jen má místo číslic 0–9 jen 0 a 1, takže <strong>1 + 1 = 10</strong>: píše 0 a 1 přenáší dál.</p>
+      <div class="alu-scroll"><div class="alu" id="alu"></div></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="alu-step">Krok</button>
+        <button class="btn" type="button" id="alu-run">Sečíst celé</button>
+        <button class="btn ghost" type="button" id="alu-new">Náhodná čísla</button>
+      </div>
+      <div class="status" id="alu-status" aria-live="polite"></div>
+      <p class="note"><strong>Výzva:</strong> najdi dvě čísla, po jejichž sečtení se rozsvítí červená kontrolka přetečení. Proč se to stane?</p>
+    </div>
+
+    <div class="card">
+      <h2>Pixelový obrázek</h2>
+      <p class="task">Obrazovka je složená z bodů, pixelů. Počítač si u každého pamatuje jen 1 (svítí) nebo 0 (nesvítí). Každý řádek obrázku má svoje číslo. Klikáním na políčka ho poskládej, stejně jako žárovky. Až budou všechny řádky správně, uvidíš, co je na obrázku.</p>
+      <div class="segs" role="group" aria-label="Obrázek" id="px-levels"></div>
+      <div class="px-scroll"><div class="pxboard" id="px-board"></div></div>
+      <div class="status" id="px-status" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" type="button" id="px-hint">Nápověda</button>
+        <button class="btn ghost" type="button" id="px-clear">Smazat obrázek</button>
+        <button class="btn primary" type="button" id="px-next" hidden>Další obrázek</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel" id="p-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+
+    <div class="card">
+      <h2>Může mít věta logiku?</h2>
+      <p class="task">Některým větám jde říct <strong>pravda</strong>, nebo <strong>nepravda</strong>. Takové větě se říká <strong>výrok</strong>. Otázce, rozkazu nebo pozdravu pravdu ani nepravdu říct nejde, takže to výroky nejsou. A názor taky ne, protože každý to vidí jinak.</p>
+      <p class="vq" id="vq-q"></p>
+      <div class="vbtns" id="vq-btns">
+        <button class="btn" type="button" data-v="t">Výrok – je to pravda</button>
+        <button class="btn" type="button" data-v="f">Výrok – je to nepravda</button>
+        <button class="btn" type="button" data-v="n">Není to výrok</button>
+      </div>
+      <div class="status" id="vq-status" aria-live="polite"></div>
+      <div class="row"><button class="btn" type="button" id="vq-next">Další věta</button><span class="t-meta" id="vq-count"></span></div>
+      <div class="callout">
+        <p><strong>A teď to hlavní:</strong> pravda a nepravda jsou zase jen dva stavy, 1 a 0. Proto si s výroky počítač poradí. Výroky jde navíc spojovat slovíčky A, NEBO a NE. Tomu se říká logika a hned pod tím ji uvidíš jako elektrický obvod.</p>
+      </div>
     </div>
 
     <div class="card">
@@ -652,7 +744,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   }
 
   /* ================= záložky ================= */
-  var tabs = [["tab-intro","p-intro"],["tab-bin","p-bin"],["tab-txt","p-txt"],["tab-test","p-test"]];
+  var tabs = [["tab-intro","p-intro"],["tab-bin","p-bin"],["tab-log","p-log"],["tab-txt","p-txt"],["tab-test","p-test"]];
   tabs.forEach(function(pair){
     byId(pair[0]).addEventListener("click", function(){
       tabs.forEach(function(p){
@@ -978,6 +1070,247 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   byId("tb-how").addEventListener("click", wtStart);
   byId("wt-step").addEventListener("click", wtStep);
   byId("wt-close").addEventListener("click", wtClose);
+
+  /* ================= BINÁRKA: počítadlo ================= */
+  var ct = {val:0, busy:false, auto:null, log:[0], wrap:false};
+  var ctBits = Bits(byId("ct-bits"), 4, null);
+  ctBits.lock(true);
+  function dotsHtml(v, n){
+    var d = "";
+    for(var j = n - 1; j >= 0; j--) d += '<span class="dot' + ((v >> j) & 1 ? " on" : "") + '"></span>';
+    return d;
+  }
+  function ctLog(){
+    byId("ct-log").innerHTML = ct.log.map(function(v){
+      return '<div class="combo"><span class="dots">' + dotsHtml(v, 4) + '</span><b>' + v + '</b></div>';
+    }).join("");
+  }
+  function ctShow(){
+    byId("ct-dec").textContent = ct.val;
+    byId("ct-bin").textContent = binStr(ct.val, 4);
+  }
+  function ctStep(){
+    if(ct.busy) return;
+    var old = ct.val, max = 15, nv = (old + 1) & max;
+    var steps = [], v = old, i = 0;
+    while(i < 4 && ((v >> i) & 1)){ v &= ~(1 << i); steps.push(v); i++; }
+    if(i < 4){ v |= (1 << i); steps.push(v); }
+    var off = []; for(var k = 0; k < i; k++) off.push(1 << k);
+    var msg, cls = "";
+    if(old === max){
+      msg = "Přetečení! Všechny žárovky zhasly a jednička už nemá kam přejít. Na 4 bity se číslo 16 nevejde, takže počítadlo začíná znovu od nuly. Přesně tohle se stalo Pac-Manovi na 256. levelu.";
+      cls = "err";
+    }else if(i === 0){
+      msg = "Pravá žárovka byla zhasnutá, tak se jen rozsvítí. " + old + " + 1 = " + nv + ".";
+    }else{
+      msg = "Žárovk" + (off.length === 1 ? "a " : "y ") + off.join(", ") + (off.length === 1 ? " zhasne" : " zhasnou") + " a jednička se přenese dál: rozsvítí se " + (1 << i) + ". Jako tachometr z 0999 na 1000. " + old + " + 1 = " + nv + ".";
+    }
+    ct.busy = true;
+    var delay = reduce ? 0 : 220;
+    steps.forEach(function(sv, idx){
+      setTimeout(function(){
+        ctBits.set(sv);
+        if(idx === steps.length - 1){
+          ct.val = nv; ct.busy = false;
+          if(ct.wrap){ ct.log = [0]; ct.wrap = false; }
+          ct.log.push(nv);
+          if(nv === 0) ct.wrap = true;
+          ctShow(); ctLog(); setStatus("ct-status", msg, cls);
+        }
+      }, delay * idx + (reduce ? 0 : 60));
+    });
+  }
+  function ctStop(){
+    if(ct.auto){ clearInterval(ct.auto); ct.auto = null; }
+    byId("ct-auto").textContent = "Počítat samo";
+  }
+  byId("ct-plus").addEventListener("click", function(){ ctStop(); ctStep(); });
+  byId("ct-auto").addEventListener("click", function(){
+    if(ct.auto){ ctStop(); return; }
+    ct.auto = setInterval(ctStep, 1300);
+    byId("ct-auto").textContent = "Zastavit";
+    ctStep();
+  });
+  byId("ct-reset").addEventListener("click", function(){
+    ctStop(); ct.val = 0; ct.log = [0]; ct.wrap = false; ctBits.set(0); ctShow(); ctLog();
+    setStatus("ct-status", "Začínáme od nuly. Zmáčkni +1.", "");
+  });
+  ctShow(); ctLog();
+  setStatus("ct-status", "Všechny žárovky jsou zhasnuté, to je 0. Zmáčkni +1.", "");
+
+  /* ================= BINÁRKA: 4bitová sčítačka ================= */
+  var alu = {a:5, b:6, k:-1, carry:[0,0,0,0,0], res:[0,0,0,0,0], busy:false, run:null};
+  function bitOf(v, k){ return (v >> k) & 1; }
+  function aluReset(){
+    if(alu.run){ clearInterval(alu.run); alu.run = null; }
+    alu.k = -1; alu.carry = [0,0,0,0,0]; alu.res = [0,0,0,0,0];
+    byId("alu-step").disabled = false; byId("alu-run").disabled = false;
+    setStatus("alu-status", "A = " + alu.a + ", B = " + alu.b + ". Dej Krok a procesor začne u pravého sloupce.", "");
+    aluRender();
+  }
+  function aluCell(lit, cls, extra){
+    return '<span class="cell' + (lit ? " lit" : "") + (cls ? " " + cls : "") + '">' + BULB_SVG + (extra || "") + '</span>';
+  }
+  function aluRender(){
+    var g = [], cols = [4,3,2,1,0];
+    function curCls(k){ return (alu.k === k) ? " col-cur" : ""; }
+    g.push('<span></span>');
+    cols.forEach(function(k){ g.push(k === 4 ? '<span class="hd ovh">přetečení</span>' : '<span class="hd">' + (1 << k) + '</span>'); });
+    g.push('<span></span>');
+    g.push('<span class="lab">přenos</span>');
+    cols.forEach(function(k){
+      var c = alu.carry[k] && alu.k >= k - 1 && k > 0 && k < 4;
+      g.push('<span class="cell' + curCls(k) + '">' + (c ? '<span class="carry">1</span>' : '') + '</span>');
+    });
+    g.push('<span></span>');
+    [["A","a"],["B","b"]].forEach(function(row){
+      g.push('<span class="lab">' + row[0] + '</span>');
+      cols.forEach(function(k){
+        if(k === 4){ g.push('<span></span>'); return; }
+        var on = bitOf(alu[row[1]], k);
+        g.push('<button type="button" class="cell' + (on ? " lit" : "") + curCls(k) + '" data-r="' + row[1] + '" data-k="' + k + '" aria-label="' + row[0] + ', bit ' + (1 << k) + ': ' + on + '">' + BULB_SVG + '<small>' + on + '</small></button>');
+      });
+      g.push('<span class="dec">= ' + alu[row[1]] + '</span>');
+    });
+    g.push('<span class="sep"></span>');
+    g.push('<span class="lab">výsledek</span>');
+    cols.forEach(function(k){
+      var shown = (k === 4) ? alu.k >= 3 : alu.k >= k;
+      var on = shown && alu.res[k];
+      g.push(aluCell(on, (k === 4 ? "ovf" : "") + curCls(k), '<small>' + (shown ? alu.res[k] : "·") + '</small>'));
+    });
+    var done = alu.k >= 3;
+    var low = alu.res[0] + 2 * alu.res[1] + 4 * alu.res[2] + 8 * alu.res[3];
+    g.push('<span class="dec">' + (done ? "= " + low : "= ?") + '</span>');
+    byId("alu").innerHTML = g.join("");
+  }
+  function aluStep(){
+    if(alu.k >= 3) return;
+    var k = alu.k + 1, a = bitOf(alu.a, k), b = bitOf(alu.b, k), c = alu.carry[k];
+    var sum = a + b + c;
+    alu.res[k] = sum & 1;
+    alu.carry[k + 1] = sum >> 1;
+    alu.k = k;
+    var parts = [a, b]; if(c) parts.push("1 (přenos)");
+    var binWord = sum === 2 ? ", binárně 10" : (sum === 3 ? ", binárně 11" : "");
+    var msg = "Sloupec " + (1 << k) + ": " + parts.join(" + ") + " = " + sum + binWord + " → píšu " + (sum & 1) + (sum > 1 ? " a 1 přenáším do dalšího sloupce." : ".");
+    var cls = "";
+    if(k === 3){
+      alu.res[4] = alu.carry[4];
+      byId("alu-step").disabled = true; byId("alu-run").disabled = true;
+      if(alu.run){ clearInterval(alu.run); alu.run = null; }
+      var total = alu.a + alu.b, low = total & 15;
+      if(alu.carry[4]){
+        msg += "<br>Přetečení! " + alu.a + " + " + alu.b + " = " + total + ", ale do 4 bitů se vejde nejvýš 15. Poslední jednička nemá kam jít, a tak procesor ukáže jen " + low + " a rozsvítí kontrolku přetečení. Proto mají dnešní počítače 64 bitů.";
+        cls = "err";
+      }else{
+        msg += "<br><b>Hotovo: " + alu.a + " + " + alu.b + " = " + total + "</b>, binárně " + binStr(total, 4) + ". Přesně takhle sčítá procesor, jen miliardkrát za sekundu a s 64 bity najednou.";
+        cls = "ok";
+      }
+    }
+    setStatus("alu-status", msg, cls);
+    aluRender();
+  }
+  byId("alu").addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("button[data-r]") : null;
+    if(!t) return;
+    alu[t.dataset.r] ^= (1 << Number(t.dataset.k));
+    aluReset();
+  });
+  byId("alu-step").addEventListener("click", aluStep);
+  byId("alu-run").addEventListener("click", function(){
+    if(alu.run) return;
+    aluStep();
+    if(alu.k < 3) alu.run = setInterval(aluStep, reduce ? 300 : 1100);
+  });
+  byId("alu-new").addEventListener("click", function(){ alu.a = rnd(1, 15); alu.b = rnd(1, 15); aluReset(); });
+  aluReset();
+
+  /* ================= BINÁRKA: pixelový obrázek ================= */
+  var PXL = [
+    {name:"Domeček", n:4, rows:[6,15,9,9,15], col:"var(--accent)"},
+    {name:"Srdce", n:5, rows:[10,31,31,14,4], col:"var(--bad)"},
+    {name:"Smajlík", n:8, rows:[60,66,165,129,165,153,66,60], col:"var(--lamp-edge)"},
+    {name:"Vetřelec z vesmíru", n:8, rows:[24,60,126,219,255,36,90,165], col:"var(--good)"}
+  ];
+  var px = {lvl:0, grid:[], solved:{}};
+  function pxRowVal(r){
+    var L = PXL[px.lvl], v = 0;
+    for(var c = 0; c < L.n; c++) if(px.grid[r][c]) v += 1 << (L.n - 1 - c);
+    return v;
+  }
+  function pxLevels(){
+    var box = byId("px-levels");
+    box.innerHTML = "";
+    PXL.forEach(function(L, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sg";
+      b.setAttribute("aria-pressed", i === px.lvl ? "true" : "false");
+      b.textContent = (px.solved[i] ? "✓ " + L.name : "Obrázek " + (i + 1)) + " · " + L.n + " " + bitWord(L.n);
+      b.addEventListener("click", function(){ pxLoad(i); });
+      box.appendChild(b);
+    });
+  }
+  function pxLoad(i){
+    px.lvl = i;
+    var L = PXL[i];
+    px.grid = L.rows.map(function(){ var r = []; for(var c = 0; c < L.n; c++) r.push(0); return r; });
+    byId("px-next").hidden = true;
+    pxLevels(); pxRender();
+    setStatus("px-status", "Obrázek má " + L.rows.length + " řádků po " + L.n + " pixelech. Začni nahoře: rozsviť políčka tak, aby dohromady dala číslo řádku.", "");
+  }
+  function pxRender(){
+    var L = PXL[px.lvl], board = byId("px-board"), h = [];
+    var allOk = true;
+    board.style.gridTemplateColumns = "auto repeat(" + L.n + ", var(--px)) 26px";
+    h.push('<span></span>');
+    for(var c = 0; c < L.n; c++) h.push('<span class="hv">' + (1 << (L.n - 1 - c)) + '</span>');
+    h.push('<span></span>');
+    L.rows.forEach(function(target, r){
+      var ok = pxRowVal(r) === target;
+      if(!ok) allOk = false;
+      h.push('<span class="num' + (ok ? " ok" : "") + '" style="' + (ok ? "color:var(--good)" : "") + '">' + target + '</span>');
+      for(var c2 = 0; c2 < L.n; c2++){
+        var on = px.grid[r][c2];
+        h.push('<button type="button" class="px' + (on ? " on" : "") + '" data-r="' + r + '" data-c="' + c2 + '" aria-label="řádek ' + (r + 1) + ', pixel ' + (1 << (L.n - 1 - c2)) + ': ' + (on ? "1" : "0") + '"></button>');
+      }
+      h.push('<span class="mark">' + (ok ? "✓" : "") + '</span>');
+    });
+    board.innerHTML = h.join("");
+    board.style.setProperty("--pxc", L.col);
+    board.classList.toggle("done", allOk);
+    return allOk;
+  }
+  byId("px-board").addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("button.px") : null;
+    if(!t || byId("px-board").classList.contains("done")) return;
+    var r = Number(t.dataset.r), c = Number(t.dataset.c), L = PXL[px.lvl];
+    px.grid[r][c] = px.grid[r][c] ? 0 : 1;
+    var wasOk = false;
+    if(pxRender()){
+      px.solved[px.lvl] = true; pxLevels();
+      setStatus("px-status", "Hotovo! Je to <b>" + L.name.toLowerCase() + "</b>. Takhle si počítač pamatuje obrázky: každý pixel je jeden bit, každý řádek jedno číslo.", "ok");
+      byId("px-next").hidden = (px.lvl >= PXL.length - 1);
+      return;
+    }
+    var v = pxRowVal(r), target = L.rows[r];
+    if(v === target) setStatus("px-status", "Řádek " + (r + 1) + " je správně. Pokračuj dalším.", "ok");
+    else if(v > target) setStatus("px-status", "Řádek " + (r + 1) + ": máš " + v + ", to je víc než " + target + ". Nějaký pixel zhasni.", "err");
+    else setStatus("px-status", "Řádek " + (r + 1) + ": máš " + v + " z " + target + ". Chybí ještě " + (target - v) + ".", "");
+  });
+  byId("px-hint").addEventListener("click", function(){
+    var L = PXL[px.lvl];
+    for(var r = 0; r < L.rows.length; r++){
+      if(pxRowVal(r) !== L.rows[r]){
+        setStatus("px-status", "Nápověda pro řádek " + (r + 1) + ": " + sumText(L.rows[r], L.n) + ". Rozsviť právě tyhle pixely.", "");
+        return;
+      }
+    }
+  });
+  byId("px-clear").addEventListener("click", function(){ pxLoad(px.lvl); });
+  byId("px-next").addEventListener("click", function(){ pxLoad(Math.min(px.lvl + 1, PXL.length - 1)); });
+  pxLoad(0);
+
   var tbN = [byId("tb-n4"), byId("tb-n8")], tbM = [byId("tb-mset"), byId("tb-mread")];
   byId("tb-n4").addEventListener("click", function(){ tb.n = 4; segPress(tbN, this); tbBuild(); });
   byId("tb-n8").addEventListener("click", function(){ tb.n = 8; segPress(tbN, this); tbBuild(); });
@@ -1503,7 +1836,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   }
 
   var TASKS = [task1, task2, task3, task4, task5];
-  function lockTabs(on){ ["tab-intro","tab-bin","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
+  function lockTabs(on){ ["tab-intro","tab-bin","tab-log","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
   function tNext(){
     T.step++;
     if(T.step >= TASKS.length){ showResult(); return; }
