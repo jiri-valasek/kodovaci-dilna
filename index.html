@@ -229,7 +229,8 @@ details.more[open] summary{border-bottom:1px solid var(--line)}
 
 /* ---------- pixelový obrázek ---------- */
 .px-scroll{overflow-x:auto}
-.pxboard{display:grid;gap:3px;align-items:center;width:max-content;max-width:100%;--px:clamp(26px,7.2vw,42px)}
+.pxboard{display:grid;gap:3px;align-items:center;width:max-content;--px:clamp(26px,7.2vw,42px)}
+@media (max-width:480px){#pz-board,#px-board{--px:24px}.pxboard .code{letter-spacing:.03em;font-size:13px;padding-right:6px}}
 .pxboard .num{font-family:var(--f-mono);font-size:15px;font-weight:600;text-align:right;padding-right:8px;white-space:nowrap}
 .pxboard .hv{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--muted);text-align:center}
 .pxboard .px{width:var(--px);height:var(--px);border-radius:4px;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0}
@@ -240,6 +241,19 @@ details.more[open] summary{border-bottom:1px solid var(--line)}
 .pxboard.done .px{cursor:default;border-color:transparent;border-radius:2px}
 .pxboard.done .px.on{background:var(--pxc);border-color:var(--pxc)}
 .pxboard.done .px:not(.on){background:var(--surface-2)}
+
+/* ---------- jednoduchý obrázek a kreslení ---------- */
+.pxboard .code{font-family:var(--f-mono);font-size:clamp(13px,3.6vw,17px);font-weight:600;letter-spacing:.12em;padding-right:10px;white-space:nowrap}
+.pxboard .code i{font-style:normal;color:var(--muted);opacity:.55}
+.pxboard .code b{color:var(--accent);font-weight:700}
+.pxboard .row-ok.code b{color:var(--good)}
+.drwrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start}
+.drwrap .pxboard{--px:clamp(26px,7vw,38px)}
+.drcode{font-family:var(--f-mono);font-size:16px;font-weight:600;letter-spacing:.14em;line-height:calc(clamp(26px,7vw,38px) + 3px);color:var(--muted)}
+.drcode b{color:var(--fg)}
+.t-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.t-choice .btn{font-size:18px;padding:14px}
+.t-item{font-family:var(--f-display);font-weight:600;font-size:26px;text-align:center;margin:0;background:var(--surface-2);border-radius:12px;padding:20px 16px}
 
 /* ---------- úvod ---------- */
 .intro-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
@@ -390,9 +404,9 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-intro" aria-controls="p-intro" aria-selected="true">Úvod</button>
-    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="false">1 · Binární soustava</button>
-    <button class="tab" role="tab" id="tab-log" aria-controls="p-log" aria-selected="false">2 · Výroková logika</button>
-    <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">3 · Písmena jako čísla</button>
+    <button class="tab" role="tab" id="tab-bin" aria-controls="p-bin" aria-selected="false">1 · Nuly a jedničky</button>
+    <button class="tab" role="tab" id="tab-txt" aria-controls="p-txt" aria-selected="false">2 · Písmena a značky</button>
+    <button class="tab" role="tab" id="tab-more" aria-controls="p-more" aria-selected="false">Pro zvídavé</button>
     <button class="tab" role="tab" id="tab-test" aria-controls="p-test" aria-selected="false">Test</button>
   </div>
 
@@ -437,14 +451,49 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       <div class="codebook" id="tr-book"></div>
       <p class="note" id="tr-moral"></p>
       <div class="bridge">
-        <p><strong>Přesně takhle to dělá počítač.</strong> Místo baterek má bity a místo tabulky zpráv čísla. Pojď se podívat, jak z žárovek poskládá čísla, jak s nimi počítá a jak z nich nakreslí obrázek.</p>
-        <button class="btn primary" type="button" id="in-go">Pokračovat: Binární soustava</button>
+        <p><strong>Přesně takhle to dělá počítač.</strong> Místo baterek má bity, tedy nuly a jedničky. Pojď se podívat, jak z nich poskládá obrázek.</p>
+        <button class="btn primary" type="button" id="in-go">Pokračovat: Nuly a jedničky</button>
       </div>
     </div>
 
   </section>
 
   <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin" hidden>
+
+    <div class="card">
+      <h2>Obrázek z nul a jedniček</h2>
+      <p class="task">Obrazovka je složená z bodů, kterým se říká <strong>pixely</strong>. Počítač si u každého pamatuje jen <strong>1</strong> (svítí) nebo <strong>0</strong> (nesvítí). U každého řádku vidíš, co si počítač pamatuje. Klikni na políčka, kde je <strong>1</strong>, a uvidíš, jaký obrázek je schovaný v nulách a jedničkách.</p>
+      <div class="segs" role="group" aria-label="Obrázek" id="pz-levels"></div>
+      <div class="px-scroll"><div class="pxboard" id="pz-board"></div></div>
+      <div class="status" id="pz-status" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn ghost" type="button" id="pz-clear">Začít znovu</button>
+        <button class="btn primary" type="button" id="pz-next" hidden>Další obrázek</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nakresli vlastní obrázek</h2>
+      <p class="task">Teď obráceně: kresli klikáním a sleduj, jak si tvůj obrázek počítač zapisuje.</p>
+      <div class="drwrap">
+        <div class="pxboard" id="dr-board"></div>
+        <div class="drcode" id="dr-code"></div>
+      </div>
+      <div class="row"><button class="btn ghost" type="button" id="dr-clear">Smazat</button></div>
+      <div class="callout">
+        <p>Každá jednotlivá 0 nebo 1 je jeden <strong>bit</strong>. Osm bitů dohromady je jeden <strong>bajt</strong>, tady je to přesně jeden řádek.</p>
+        <p>Tvůj obrázek má 64 pixelů, tedy <strong>64 bitů = 8 bajtů</strong>. Fotka z mobilu má miliony barevných pixelů, proto má několik megabajtů.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel" id="p-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+
+    <div class="callout">
+      <p><strong>Tady je všechno navíc.</strong> Pro ty, koho baví zjistit, jak počítač z nul a jedniček skládá čísla, jak s nimi počítá a jak umí rozhodovat. Do testu nic z toho nepatří.</p>
+    </div>
+
 
     <div class="card">
       <h2>Počítadlo: jak počítač počítá do 15</h2>
@@ -546,7 +595,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
     </div>
 
     <div class="card">
-      <h2>Pixelový obrázek</h2>
+      <h2>Pixelový obrázek s čísly</h2>
       <p class="task">Obrazovka je složená z bodů, pixelů. Počítač si u každého pamatuje jen 1 (svítí) nebo 0 (nesvítí). Každý řádek obrázku má svoje číslo. Klikáním na políčka ho poskládej, stejně jako žárovky. Až budou všechny řádky správně, uvidíš, co je na obrázku.</p>
       <div class="segs" role="group" aria-label="Obrázek" id="px-levels"></div>
       <div class="px-scroll"><div class="pxboard" id="px-board"></div></div>
@@ -558,9 +607,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       </div>
     </div>
 
-  </section>
 
-  <section class="panel" id="p-log" role="tabpanel" aria-labelledby="tab-log" hidden>
 
     <div class="card">
       <h2>Může mít věta logiku?</h2>
@@ -619,7 +666,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
 
     <div class="card">
       <h2>Psací stroj</h2>
-      <p class="task">Napiš cokoli. Uvidíš, jaké číslo má každý znak a jak vypadá v nulách a jedničkách. Kód ve sloupci <strong>Alt+X</strong> ti ukáže i Word: napiš písmeno, zmáčkni levý <kbd>Alt</kbd> + <kbd>X</kbd> a písmeno se změní na kód.</p>
+      <p class="task">Počítač neumí písmena, jen čísla. Každé písmeno má proto v tabulce svoje číslo a to se uloží jako nuly a jedničky. Napiš cokoli a podívej se.</p>
       <input class="text" id="tw-in" type="text" maxlength="24" value="Ahoj!" autocomplete="off" aria-label="Text k převedení na kódy">
       <div class="tiles" id="tw-tiles"></div>
       <p class="note">Písmena s háčky a čárkami se do původní tabulky ASCII nevešla. Mají vyšší čísla z větší tabulky Unicode a appka je označí červeně.</p>
@@ -628,7 +675,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
     <div class="card">
       <h2>Tajná zpráva</h2>
       <p class="task">Počítač poslal slovo jako řadu čísel. Najdi každé číslo v tabulce dole, poskládej slovo a napiš ho.</p>
-      <div class="segs" role="group" aria-label="Zápis kódů">
+      <div class="segs" role="group" aria-label="Zápis kódů" hidden>
         <button class="sg" type="button" id="tz-dec" aria-pressed="true">Čísla</button>
         <button class="sg" type="button" id="tz-hex" aria-pressed="false">Jako v učebnici (Alt+X)</button>
       </div>
@@ -744,7 +791,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   }
 
   /* ================= záložky ================= */
-  var tabs = [["tab-intro","p-intro"],["tab-bin","p-bin"],["tab-log","p-log"],["tab-txt","p-txt"],["tab-test","p-test"]];
+  var tabs = [["tab-intro","p-intro"],["tab-bin","p-bin"],["tab-txt","p-txt"],["tab-more","p-more"],["tab-test","p-test"]];
   tabs.forEach(function(pair){
     byId(pair[0]).addEventListener("click", function(){
       tabs.forEach(function(p){
@@ -1070,6 +1117,113 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   byId("tb-how").addEventListener("click", wtStart);
   byId("wt-step").addEventListener("click", wtStep);
   byId("wt-close").addEventListener("click", wtClose);
+
+  /* ================= NULY A JEDNIČKY: obrázek podle kódu ================= */
+  var PZ = [
+    {name:"Domeček", n:4, rows:[6,15,9,9,15], col:"var(--accent)"},
+    {name:"Srdce", n:5, rows:[10,31,31,14,4], col:"var(--bad)"},
+    {name:"Smajlík", n:8, rows:[60,66,165,129,165,153,66,60], col:"var(--lamp-edge)"},
+    {name:"Vetřelec z vesmíru", n:8, rows:[24,60,126,219,255,36,90,165], col:"var(--good)"}
+  ];
+  function codeHtml(v, n){
+    var b = binStr(v, n), h = "";
+    for(var i = 0; i < b.length; i++) h += b[i] === "1" ? "<b>1</b>" : "<i>0</i>";
+    return h;
+  }
+  function PixelCode(prefix, levels, onDone){
+    var st = {lvl:0, grid:[], solved:{}};
+    var board = byId(prefix + "-board");
+    function val(r){ var L = levels[st.lvl], v = 0; for(var c = 0; c < L.n; c++) if(st.grid[r][c]) v += 1 << (L.n - 1 - c); return v; }
+    function lv(){
+      var box = byId(prefix + "-levels"); if(!box) return;
+      box.innerHTML = "";
+      levels.forEach(function(L, i){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "sg";
+        b.setAttribute("aria-pressed", i === st.lvl ? "true" : "false");
+        b.textContent = st.solved[i] ? "✓ " + L.name : "Obrázek " + (i + 1);
+        b.addEventListener("click", function(){ load(i); });
+        box.appendChild(b);
+      });
+    }
+    function render(){
+      var L = levels[st.lvl], h = [], all = true;
+      board.style.gridTemplateColumns = "auto repeat(" + L.n + ", var(--px)) 26px";
+      L.rows.forEach(function(t, r){
+        var ok = val(r) === t;
+        if(!ok) all = false;
+        h.push('<span class="code' + (ok ? " row-ok" : "") + '">' + codeHtml(t, L.n) + '</span>');
+        for(var c = 0; c < L.n; c++){
+          var on = st.grid[r][c];
+          h.push('<button type="button" class="px' + (on ? " on" : "") + '" data-r="' + r + '" data-c="' + c + '" aria-label="řádek ' + (r + 1) + ', políčko ' + (c + 1) + ': ' + (on ? "svítí" : "nesvítí") + '"></button>');
+        }
+        h.push('<span class="mark">' + (ok ? "✓" : "") + '</span>');
+      });
+      board.innerHTML = h.join("");
+      board.style.setProperty("--pxc", L.col);
+      board.classList.toggle("done", all);
+      return all;
+    }
+    function load(i){
+      st.lvl = i;
+      var L = levels[i];
+      st.grid = L.rows.map(function(){ var r = []; for(var c = 0; c < L.n; c++) r.push(0); return r; });
+      var nx = byId(prefix + "-next"); if(nx) nx.hidden = true;
+      lv(); render();
+      setStatus(prefix + "-status", "Rozsviť políčka tam, kde je v řádku 1. Kde je 0, nech prázdné.", "");
+    }
+    board.addEventListener("click", function(ev){
+      var t = ev.target.closest ? ev.target.closest("button.px") : null;
+      if(!t || board.classList.contains("done")) return;
+      var r = Number(t.dataset.r), c = Number(t.dataset.c), L = levels[st.lvl];
+      st.grid[r][c] = st.grid[r][c] ? 0 : 1;
+      if(render()){
+        st.solved[st.lvl] = true; lv();
+        setStatus(prefix + "-status", "Hotovo! Je to <b>" + L.name.toLowerCase() + "</b>. Počítač si ho pamatuje jen jako " + (L.n * L.rows.length) + " nul a jedniček.", "ok");
+        var nx = byId(prefix + "-next"); if(nx) nx.hidden = (st.lvl >= levels.length - 1);
+        if(onDone) onDone(st.lvl);
+        return;
+      }
+      var want = (L.rows[r] >> (L.n - 1 - c)) & 1;
+      if(st.grid[r][c] && !want) setStatus(prefix + "-status", "Pozor, v řádku " + (r + 1) + " je na tomhle místě 0. To políčko má zůstat prázdné.", "err");
+      else if(val(r) === L.rows[r]) setStatus(prefix + "-status", "Řádek " + (r + 1) + " je hotový.", "ok");
+      else setStatus(prefix + "-status", "Pokračuj. Rozsviť políčka tam, kde je 1.", "");
+    });
+    var cl = byId(prefix + "-clear"); if(cl) cl.addEventListener("click", function(){ load(st.lvl); });
+    var nx2 = byId(prefix + "-next"); if(nx2) nx2.addEventListener("click", function(){ load(Math.min(st.lvl + 1, levels.length - 1)); });
+    load(0);
+    return st;
+  }
+  PixelCode("pz", PZ);
+
+  /* --- kreslení --- */
+  var dr = [];
+  for(var dri = 0; dri < 8; dri++) dr.push([0,0,0,0,0,0,0,0]);
+  function drRender(){
+    var bd = byId("dr-board"), h = [], code = [];
+    bd.style.gridTemplateColumns = "repeat(8, var(--px))";
+    dr.forEach(function(row, r){
+      row.forEach(function(on, c){
+        h.push('<button type="button" class="px' + (on ? " on" : "") + '" data-r="' + r + '" data-c="' + c + '" aria-label="řádek ' + (r + 1) + ', políčko ' + (c + 1) + '"></button>');
+      });
+      code.push(row.map(function(x){ return x ? "<b>1</b>" : "0"; }).join(""));
+    });
+    bd.innerHTML = h.join("");
+    byId("dr-code").innerHTML = code.join("<br>");
+  }
+  byId("dr-board").addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("button.px") : null;
+    if(!t) return;
+    var r = Number(t.dataset.r), c = Number(t.dataset.c);
+    dr[r][c] = dr[r][c] ? 0 : 1;
+    drRender();
+  });
+  byId("dr-clear").addEventListener("click", function(){
+    dr.forEach(function(row){ for(var c = 0; c < 8; c++) row[c] = 0; });
+    drRender();
+  });
+  drRender();
+
 
   /* ================= BINÁRKA: počítadlo ================= */
   var ct = {val:0, busy:false, auto:null, log:[0], wrap:false};
@@ -1521,7 +1675,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       t.className = "tile" + (ascii ? "" : " nonascii");
       var shown = ch === " " ? '<span class="tile-ch sp">mezera</span>' : '<span class="tile-ch">' + esc(ch) + '</span>';
       t.innerHTML = shown +
-        '<dl><dt>kód</dt><dd>' + c + '</dd><dt>Alt+X</dt><dd>' + hex4(c) + '</dd><dt>bity</dt><dd>' +
+        '<dl><dt>číslo</dt><dd>' + c + '</dd><dt>bity</dt><dd>' +
         (c < 256 ? binStr(c, 8) : "víc než 1 bajt") + '</dd></dl>' +
         (ascii ? "" : '<span class="flag">mimo ASCII</span>');
       box.appendChild(t);
@@ -1536,7 +1690,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
     for(var c = 97; c <= 122; c++){
       var d = document.createElement("div");
       d.className = "ac";
-      d.innerHTML = "<b>" + String.fromCharCode(c) + "</b><span>" + c + "</span><small>" + hex4(c) + "</small>";
+      d.innerHTML = "<b>" + String.fromCharCode(c) + "</b><span>" + c + "</span>";
       box.appendChild(d);
     }
   }
@@ -1641,7 +1795,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   zqNew();
 
   /* ================= TEST ================= */
-  var TNAMES = ["Nastav číslo","Přečti číslo","Pravda, nebo nepravda?","Písmena a kódy","Zkratky a smajlíci"];
+  var TNAMES = ["Dva stavy","Bity a baterky","Obrázek z nul a jedniček","Písmena a kódy","Zkratky a smajlíci"];
   var T = {name:"", cls:"", scores:[0,0,0,0,0], step:-1, attempt:0};
 
   function tSetup(desc, bodyHtml){
@@ -1835,8 +1989,121 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
     r.start();
   }
 
-  var TASKS = [task1, task2, task3, task4, task5];
-  function lockTabs(on){ ["tab-intro","tab-bin","tab-log","tab-txt"].forEach(function(id){ byId(id).disabled = on; }); }
+
+  /* --- NOVÝ úkol 1: dva stavy --- */
+  var TWO = [
+    {q:"Vypínač světla", v:true, why:"Zapnuto, nebo vypnuto."},
+    {q:"Dveře", v:true, why:"Otevřené, nebo zavřené."},
+    {q:"Panáček na semaforu pro chodce", v:true, why:"Zelený, nebo červený."},
+    {q:"Mince při hodu", v:true, why:"Panna, nebo orel."},
+    {q:"Odpověď ano / ne", v:true, why:"Jen ano, nebo ne."},
+    {q:"Teploměr", v:false, why:"Ukáže spoustu různých teplot."},
+    {q:"Hlasitost na mobilu", v:false, why:"Má mnoho stupňů, od ticha po nejhlasitější."},
+    {q:"Barva trička", v:false, why:"Barev je spousta."},
+    {q:"Počet žáků ve třídě", v:false, why:"Může to být 20, 25, 28…"},
+    {q:"Známka z testu", v:false, why:"Známek je pět."}
+  ];
+  function taskTwo(){
+    var qs = shuffle(shuffle(TWO.filter(function(x){ return x.v; })).slice(0, 2).concat(shuffle(TWO.filter(function(x){ return !x.v; })).slice(0, 2)));
+    tSetup("Má tahle věc <strong>jen dva stavy</strong>, jako 1 a 0? <strong>Počítá se první kliknutí.</strong>",
+      '<p class="t-item" id="tt-q"></p><div class="t-choice"><button class="btn" type="button" id="tt-y">Ano, jen dva</button><button class="btn" type="button" id="tt-n">Ne, víc</button></div>');
+    var cur = 0, live = false;
+    function ans(v){
+      if(!live) return;
+      live = false;
+      var it = qs[cur], ok = (v === it.v);
+      r.done(ok, (ok ? "Správně. " : "Tohle ne. ") + it.q + ": " + (it.v ? "jen dva stavy. " : "víc než dva stavy. ") + it.why, "Další");
+    }
+    byId("tt-y").addEventListener("click", function(){ ans(true); });
+    byId("tt-n").addEventListener("click", function(){ ans(false); });
+    var r = rounds(4, function(i){
+      cur = i; live = true;
+      byId("tt-q").textContent = qs[i].q;
+      tStatus("Otázka " + (i + 1) + " ze 4.", "");
+      tActions([]);
+    });
+    r.start();
+  }
+
+  /* --- NOVÝ úkol 2: bity a baterky --- */
+  var BQ = [
+    {q:"Jedna baterka umí svítit, nebo nesvítit. Kolik různých zpráv s ní pošleš?", a:"2", o:["1","2","3","4"]},
+    {q:"Kolik různých zpráv pošleš se dvěma baterkami?", a:"4", o:["2","3","4","6"]},
+    {q:"Kolik různých zpráv pošleš se třemi baterkami?", a:"8", o:["3","6","8","9"]},
+    {q:"Přidáš ještě jednu baterku. Co se stane s počtem zpráv?", a:"zdvojnásobí se", o:["nezmění se","zvětší se o 1","zdvojnásobí se","zmenší se"]},
+    {q:"Jak se jmenuje jedna 0 nebo 1 v počítači?", a:"bit", o:["bit","bajt","pixel","kód"]},
+    {q:"Kolik bitů má jeden bajt?", a:"8", o:["2","4","8","10"]},
+    {q:"Jak se jmenuje bod, ze kterého se skládá obrázek na obrazovce?", a:"pixel", o:["bit","pixel","bajt","znak"]}
+  ];
+  function taskBits(){
+    var qs = [BQ[pick([1,2])], BQ[3], BQ[pick([4,6])], BQ[5]];
+    tSetup("Vyber správnou odpověď. <strong>Počítá se první kliknutí.</strong>",
+      '<p class="t-q" id="tb2-q"></p><div class="opts" id="tb2-opts"></div>');
+    var r = rounds(4, function(i){
+      var it = qs[i], box = byId("tb2-opts");
+      byId("tb2-q").textContent = it.q;
+      box.innerHTML = "";
+      tStatus("Otázka " + (i + 1) + " ze 4.", "");
+      shuffle(it.o).forEach(function(o){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = o;
+        b.addEventListener("click", function(){
+          Array.prototype.forEach.call(box.children, function(x){ x.disabled = true; if(x.textContent === it.a) x.classList.add("right"); });
+          var ok = (o === it.a);
+          if(!ok) b.classList.add("wrongpick");
+          r.done(ok, ok ? "Správně." : "Tohle ne. Správně je: " + it.a + ".", "Další otázka");
+        });
+        box.appendChild(b);
+      });
+    });
+    r.start();
+  }
+
+  /* --- NOVÝ úkol 3: obrázek podle nul a jedniček --- */
+  var TPICS = [
+    [4,14,31,4],
+    [14,31,31,10],
+    [10,0,17,14],
+    [17,10,4,10],
+    [4,31,4,10]
+  ];
+  function taskPic(){
+    var rows = pick(TPICS), n = 5, grid = rows.map(function(){ return [0,0,0,0,0]; }), live = true;
+    tSetup("Rozsviť políčka tam, kde je v řádku <strong>1</strong>. Kde je 0, nech prázdné. Až budeš hotový, dej Odevzdat obrázek. Za každý správný řádek je 1 bod.",
+      '<div class="px-scroll"><div class="pxboard" id="tp-board" style="--px:clamp(34px,9vw,48px)"></div></div>');
+    var bd = byId("tp-board");
+    function render(){
+      var h = [];
+      bd.style.gridTemplateColumns = "auto repeat(5, var(--px)) 26px";
+      rows.forEach(function(v, r){
+        h.push('<span class="code">' + codeHtml(v, n) + '</span>');
+        for(var c = 0; c < n; c++) h.push('<button type="button" class="px' + (grid[r][c] ? " on" : "") + '" data-r="' + r + '" data-c="' + c + '" aria-label="řádek ' + (r + 1) + ', políčko ' + (c + 1) + '"' + (live ? "" : " disabled") + '></button>');
+        var rv = 0; for(var c2 = 0; c2 < n; c2++) if(grid[r][c2]) rv += 1 << (n - 1 - c2);
+        h.push('<span class="mark">' + (!live ? (rv === v ? "✓" : '<span style="color:var(--bad)">✗</span>') : "") + '</span>');
+      });
+      bd.innerHTML = h.join("");
+    }
+    bd.addEventListener("click", function(ev){
+      var t = ev.target.closest ? ev.target.closest("button.px") : null;
+      if(!t || !live) return;
+      var rr = Number(t.dataset.r), cc = Number(t.dataset.c);
+      grid[rr][cc] = grid[rr][cc] ? 0 : 1;
+      render();
+    });
+    render();
+    tStatus("Obrázek má 4 řádky po 5 políčkách.", "");
+    tActions([{label:"Odevzdat obrázek", primary:true, fn:function(){
+      if(!live) return;
+      live = false;
+      var pts = 0;
+      rows.forEach(function(v, r){ var rv = 0; for(var c = 0; c < n; c++) if(grid[r][c]) rv += 1 << (n - 1 - c); if(rv === v) pts++; });
+      render();
+      tFinish(pts, pts === 4 ? "Všechny řádky jsou správně." : "Správně máš " + pts + " ze 4 řádků. Řádky s ✗ neodpovídají nulám a jedničkám.", pts >= 3 ? "ok" : "err");
+    }}]);
+  }
+
+  var TASKS = [taskTwo, taskBits, taskPic, task4, task5];
+  function lockTabs(on){ ["tab-intro","tab-bin","tab-txt","tab-more"].forEach(function(id){ byId(id).disabled = on; }); }
   function tNext(){
     T.step++;
     if(T.step >= TASKS.length){ showResult(); return; }
