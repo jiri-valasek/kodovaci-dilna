@@ -255,6 +255,25 @@ details.more[open] summary{border-bottom:1px solid var(--line)}
 .t-choice .btn{font-size:18px;padding:14px}
 .t-item{font-family:var(--f-display);font-weight:600;font-size:26px;text-align:center;margin:0;background:var(--surface-2);border-radius:12px;padding:20px 16px}
 
+/* ---------- ASCII ---------- */
+.ascii-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:stretch}
+@media (max-width:640px){.ascii-demo{grid-template-columns:minmax(0,1fr)}}
+.ad-box{display:flex;flex-direction:column;gap:8px;background:var(--surface-2);border-radius:12px;padding:12px 14px;min-width:0}
+.ad-wire{background:var(--surface);border:2px dashed var(--line)}
+.ad-lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ad-box input.text{font-size:22px;font-weight:600}
+.ad-codes{display:flex;flex-wrap:wrap;gap:6px}
+.ad-codes span{font-family:var(--f-mono);font-size:17px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line)}
+.ad-out{font-family:var(--f-mono);font-size:26px;font-weight:600;overflow-wrap:anywhere;min-height:36px}
+.ad-out.bad{color:var(--bad)}
+.ad-out.good{color:var(--good)}
+.enc{display:flex;flex-wrap:wrap;gap:10px}
+.enc-l{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface-2);border-radius:12px;padding:10px}
+.enc-l b{font-family:var(--f-display);font-size:34px;line-height:1}
+.enc-l input{font-family:var(--f-mono);font-size:20px;font-weight:600;width:72px;text-align:center;padding:7px 4px;border:2px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--fg)}
+.enc-l.ok input{border-color:var(--good);color:var(--good)}
+.enc-l.no input{border-color:var(--bad);color:var(--bad)}
+
 /* ---------- úvod ---------- */
 .intro-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .intro-grid > *{min-width:0}
@@ -456,9 +475,45 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       </div>
     </div>
 
+    <div class="card">
+      <h2>A co písmena?</h2>
+      <p class="task">S baterkami se dají poslat krátké zprávy, ale na celá slova jich je málo. Tak se s kamarádem domluvíte jinak: <strong>každé písmeno dostane své číslo</strong>. A = 1, B = 2, C = 3… až Z = 26. Kamarád ti poslal tajnou zprávu jen z čísel. Co píše?</p>
+      <div class="codes" id="wu-codes"></div>
+      <div class="answer">
+        <input class="ans" id="wu-in" type="text" autocomplete="off" spellcheck="false" placeholder="slovo" aria-label="Rozluštěná zpráva">
+        <button class="btn primary" type="button" id="wu-check">Zkontrolovat</button>
+        <button class="btn" type="button" id="wu-next">Další zpráva</button>
+      </div>
+      <div class="status" id="wu-status" aria-live="polite"></div>
+      <h3 class="minor">Vaše domluva</h3>
+      <div class="atab" id="wu-tab"></div>
+      <div class="bridge">
+        <p><strong>Počítač to dělá úplně stejně.</strong> Jen jeho domluva nezačíná jedničkou: malé a má číslo 97, b je 98 a tak dál. Té domluvě se říká <strong>tabulka ASCII</strong> a mají ji všechny počítače na světě stejnou.</p>
+        <button class="btn primary" type="button" id="wu-go">Pokračovat: Písmena a značky</button>
+      </div>
+    </div>
+
   </section>
 
   <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="tab-bin" hidden>
+
+    <div class="card">
+      <h2>Počítadlo: jak počítač počítá do 15</h2>
+      <p class="task">Mačkej <strong>+1</strong> a sleduj žárovky. Pozor na chvíli, kdy se jich víc přepne najednou. Je to stejné jako tachometr v autě: z 0999 je najednou 1000.</p>
+      <div class="ctwrap">
+        <div class="bits" id="ct-bits"></div>
+        <div class="ctnum"><span class="ctdec" id="ct-dec">0</span><span class="ctbin" id="ct-bin">0000</span></div>
+      </div>
+      <div class="row">
+        <button class="btn primary big" type="button" id="ct-plus">+1</button>
+        <button class="btn" type="button" id="ct-auto">Počítat samo</button>
+        <button class="btn ghost" type="button" id="ct-reset">Vynulovat</button>
+      </div>
+      <div class="status" id="ct-status" aria-live="polite"></div>
+      <h3 class="minor">Co už jsme napočítali</h3>
+      <div class="combos" id="ct-log" style="--cw:110px"></div>
+      <p class="note">Všimni si vzoru: pravá žárovka se přepne při každém kroku, druhá každé dva kroky, třetí každé čtyři a levá každých osm.</p>
+    </div>
 
     <div class="card">
       <h2>Obrázek z nul a jedniček</h2>
@@ -494,24 +549,6 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       <p><strong>Tady je všechno navíc.</strong> Pro ty, koho baví zjistit, jak počítač z nul a jedniček skládá čísla, jak s nimi počítá a jak umí rozhodovat. Do testu nic z toho nepatří.</p>
     </div>
 
-
-    <div class="card">
-      <h2>Počítadlo: jak počítač počítá do 15</h2>
-      <p class="task">Mačkej <strong>+1</strong> a sleduj žárovky. Pozor na chvíli, kdy se jich víc přepne najednou. Je to stejné jako tachometr v autě: z 0999 je najednou 1000.</p>
-      <div class="ctwrap">
-        <div class="bits" id="ct-bits"></div>
-        <div class="ctnum"><span class="ctdec" id="ct-dec">0</span><span class="ctbin" id="ct-bin">0000</span></div>
-      </div>
-      <div class="row">
-        <button class="btn primary big" type="button" id="ct-plus">+1</button>
-        <button class="btn" type="button" id="ct-auto">Počítat samo</button>
-        <button class="btn ghost" type="button" id="ct-reset">Vynulovat</button>
-      </div>
-      <div class="status" id="ct-status" aria-live="polite"></div>
-      <h3 class="minor">Co už jsme napočítali</h3>
-      <div class="combos" id="ct-log" style="--cw:110px"></div>
-      <p class="note">Všimni si vzoru: pravá žárovka se přepne při každém kroku, druhá každé dva kroky, třetí každé čtyři a levá každých osm.</p>
-    </div>
 
     <div class="card">
       <h2>Bajt na stole</h2>
@@ -665,6 +702,38 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   <section class="panel" id="p-txt" role="tabpanel" aria-labelledby="tab-txt" hidden>
 
     <div class="card">
+      <h2>Proč mají písmena čísla?</h2>
+      <p class="task">Počítač zná jen nuly a jedničky, a tedy čísla. Písmena neumí. Lidé se proto <strong>domluvili</strong>: každé písmeno, číslice i znaménko dostane své číslo. Seznam těchto dvojic se jmenuje <strong>tabulka ASCII</strong> (čti „aski“). Vznikla v roce 1963 v USA a používá se dodnes.</p>
+      <p class="task">Je to úplně stejné jako tvoje domluva s kamarádem z úvodu: funguje jen tehdy, když ji mají <strong>oba stejnou</strong>. Vyzkoušej si, co se stane, když se počítače nedomluví.</p>
+      <div class="ascii-demo">
+        <div class="ad-box">
+          <span class="ad-lab">Počítač A píše</span>
+          <input class="text" id="ad-in" type="text" maxlength="12" value="ahoj" autocomplete="off" spellcheck="false" aria-label="Zpráva, kterou počítač A pošle">
+        </div>
+        <div class="ad-box ad-wire">
+          <span class="ad-lab">Po kabelu letí jen čísla</span>
+          <div class="ad-codes" id="ad-codes"></div>
+        </div>
+        <div class="ad-box">
+          <span class="ad-lab">Počítač B přečte</span>
+          <div class="ad-out" id="ad-out"></div>
+        </div>
+      </div>
+      <div class="segs" role="group" aria-label="Jakou tabulku používá počítač B">
+        <button class="sg" type="button" id="ad-same" aria-pressed="true">B má taky ASCII</button>
+        <button class="sg" type="button" id="ad-diff" aria-pressed="false">B má vlastní tabulku</button>
+      </div>
+      <div class="status" id="ad-status" aria-live="polite"></div>
+      <div class="callout">
+        <p><strong>Co nám ASCII zjednodušuje:</strong> zprávu napsanou na mobilu přečte i počítač jiné značky na druhém konci světa. Všichni používají stejnou tabulku, takže si rozumí.</p>
+        <p><strong>Velké a malé písmeno mají jiné číslo:</strong> A = 65, a = 97. Pro počítač jsou to dva různé znaky.</p>
+        <p><strong>Písmena jdou za sebou:</strong> a = 97, b = 98, c = 99… Stačí si pamatovat jedno a ostatní dopočítáš.</p>
+        <p><strong>Háčky a čárky v ASCII nejsou.</strong> Proto vznikla větší tabulka <strong>Unicode</strong>, která má přes 150 000 znaků včetně češtiny, čínštiny a emoji. Když se tabulky spletou, místo „ř“ uvidíš na webu třeba „Å™“. Teď už víš proč.</p>
+      </div>
+    </div>
+
+
+    <div class="card">
       <h2>Psací stroj</h2>
       <p class="task">Počítač neumí písmena, jen čísla. Každé písmeno má proto v tabulce svoje číslo a to se uloží jako nuly a jedničky. Napiš cokoli a podívej se.</p>
       <input class="text" id="tw-in" type="text" maxlength="24" value="Ahoj!" autocomplete="off" aria-label="Text k převedení na kódy">
@@ -688,6 +757,20 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       <div class="status" id="tz-status" aria-live="polite"></div>
       <h3 class="minor">Tabulka malých písmen</h3>
       <div class="atab" id="tz-tab"></div>
+    </div>
+
+    <div class="card">
+      <h2>Zakóduj slovo</h2>
+      <p class="task">Teď obráceně: ty jsi počítač, který posílá zprávu. Ke každému písmenu napiš jeho číslo z tabulky dole. Pak dej Zkontrolovat.</p>
+      <div class="enc" id="ec-row"></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="ec-check">Zkontrolovat</button>
+        <button class="btn" type="button" id="ec-next">Nové slovo</button>
+        <span class="t-meta" id="ec-count"></span>
+      </div>
+      <div class="status" id="ec-status" aria-live="polite"></div>
+      <h3 class="minor">Tabulka malých písmen</h3>
+      <div class="atab" id="ec-tab"></div>
     </div>
 
     <div class="card">
@@ -914,6 +997,48 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
   byId("vq-next").addEventListener("click", vqNew);
   trRender();
   vqNew();
+
+  /* ================= ÚVOD: písmena jako čísla (rozehřívačka) ================= */
+  var WUW = ["ahoj","pizza","kino","mobil","fotbal","skola","bajt","robot","pocitac","tajne"];
+  var wu = {w:"", solved:false, ok:0};
+  (function(){
+    var box = byId("wu-tab"); box.innerHTML = "";
+    for(var i = 0; i < 26; i++){
+      var d = document.createElement("div");
+      d.className = "ac";
+      d.innerHTML = "<b>" + String.fromCharCode(97 + i) + "</b><span>" + (i + 1) + "</span>";
+      box.appendChild(d);
+    }
+  })();
+  function wuNew(){
+    var prev = wu.w;
+    do{ wu.w = pick(WUW); }while(wu.w === prev);
+    wu.solved = false;
+    byId("wu-in").value = "";
+    byId("wu-codes").innerHTML = Array.from(wu.w).map(function(ch){ return '<span class="cc">' + (ch.charCodeAt(0) - 96) + '</span>'; }).join("");
+    setStatus("wu-status", "Zpráva má " + wu.w.length + " písmen. Najdi každé číslo v tabulce dole.", "");
+  }
+  function wuCheck(){
+    if(wu.solved) return;
+    var a = byId("wu-in").value.trim().toLowerCase();
+    if(a.normalize) a = a.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if(!a){ setStatus("wu-status", "Nejdřív napiš, co kamarád píše.", "err"); return; }
+    if(a === wu.w){
+      wu.solved = true; wu.ok++;
+      setStatus("wu-status", "Správně, kamarád píše „" + wu.w + "“. Rozluštěno zpráv: " + wu.ok + ".", "ok");
+    }else{
+      setStatus("wu-status", "Ještě ne. Projdi čísla jedno po druhém a zkontroluj je v tabulce.", "err");
+    }
+  }
+  byId("wu-check").addEventListener("click", wuCheck);
+  onEnter(byId("wu-in"), wuCheck);
+  byId("wu-next").addEventListener("click", wuNew);
+  byId("wu-go").addEventListener("click", function(){
+    byId("tab-txt").click();
+    byId("tab-txt").scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+  });
+  wuNew();
+
   byId("in-go").addEventListener("click", function(){
     byId("tab-bin").click();
     byId("tab-bin").scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
@@ -1791,6 +1916,79 @@ kbd{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);border
       byId("zq-count").textContent = "Správně " + zq.ok + " z " + zq.all;
     });
   }
+
+  /* ================= PÍSMENA: proč mají písmena čísla ================= */
+  var ad = {same:true};
+  function adShift(ch){
+    var c = ch.charCodeAt(0);
+    if(c >= 97 && c <= 122) return String.fromCharCode((c - 97 + 3) % 26 + 97);
+    if(c >= 65 && c <= 90) return String.fromCharCode((c - 65 + 3) % 26 + 65);
+    return ch;
+  }
+  function adRender(){
+    var txt = byId("ad-in").value;
+    var chars = Array.from(txt);
+    byId("ad-codes").innerHTML = chars.map(function(ch){
+      return '<span>' + (ch === " " ? "32" : ch.codePointAt(0)) + '</span>';
+    }).join("") || '<span>…</span>';
+    var out = ad.same ? txt : chars.map(adShift).join("");
+    var o = byId("ad-out");
+    o.textContent = out || "…";
+    o.className = "ad-out " + (ad.same ? "good" : "bad");
+    if(!txt.trim()) setStatus("ad-status", "Napiš do políčka nějaké slovo.", "");
+    else if(ad.same) setStatus("ad-status", "Zpráva dorazila v pořádku. Oba počítače používají stejnou tabulku, takže čísla přeloží zpátky na stejná písmena.", "ok");
+    else setStatus("ad-status", "Zmatek! Čísla dorazila v pořádku, ale počítač B si je přeložil podle jiné tabulky. Proto se všichni musí domluvit na jedné společné: na ASCII.", "err");
+  }
+  var adSeg = [byId("ad-same"), byId("ad-diff")];
+  byId("ad-same").addEventListener("click", function(){ ad.same = true; segPress(adSeg, this); adRender(); });
+  byId("ad-diff").addEventListener("click", function(){ ad.same = false; segPress(adSeg, this); adRender(); });
+  byId("ad-in").addEventListener("input", adRender);
+  adRender();
+
+  /* ================= PÍSMENA: zakóduj slovo ================= */
+  var EWORDS = ["pes","les","kolo","auto","mapa","ruka","lampa","okno","sova","dort","hrad","kniha","lavice","tabule"];
+  var ec = {w:"", solved:false, ok:0};
+  function ecNew(){
+    var prev = ec.w;
+    do{ ec.w = pick(EWORDS); }while(ec.w === prev);
+    ec.solved = false;
+    byId("ec-row").innerHTML = Array.from(ec.w).map(function(ch, i){
+      return '<label class="enc-l" for="ec-' + i + '"><b>' + ch + '</b><input id="ec-' + i + '" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Číslo písmene ' + ch + '"></label>';
+    }).join("");
+    Array.prototype.forEach.call(byId("ec-row").querySelectorAll("input"), function(inp, i, all){
+      inp.addEventListener("input", function(){
+        inp.parentNode.classList.remove("ok","no");
+        if(inp.value.length >= 3 && all[i + 1]) all[i + 1].focus();
+      });
+      onEnter(inp, ecCheck);
+    });
+    setStatus("ec-status", "Slovo má " + ec.w.length + " písmen. Najdi každé v tabulce a napiš pod něj jeho číslo.", "");
+  }
+  function ecCheck(){
+    if(ec.solved) return;
+    var inputs = byId("ec-row").querySelectorAll("input"), good = 0, empty = 0;
+    Array.prototype.forEach.call(inputs, function(inp, i){
+      var v = inp.value.trim(), want = ec.w.charCodeAt(i);
+      inp.parentNode.classList.remove("ok","no");
+      if(!v){ empty++; return; }
+      if(Number(v) === want){ good++; inp.parentNode.classList.add("ok"); }
+      else inp.parentNode.classList.add("no");
+    });
+    if(good === ec.w.length){
+      ec.solved = true; ec.ok++;
+      byId("ec-count").textContent = "Zakódováno slov: " + ec.ok;
+      setStatus("ec-status", "Výborně! Slovo „" + ec.w + "“ by počítač poslal jako " + Array.from(ec.w).map(function(ch){ return ch.charCodeAt(0); }).join(" ") + ".", "ok");
+    }else if(empty){
+      setStatus("ec-status", "Ještě ti chybí " + empty + (empty === 1 ? " číslo." : (empty < 5 ? " čísla." : " čísel.")) + " Správně máš zatím " + good + ".", "");
+    }else{
+      setStatus("ec-status", "Správně máš " + good + " z " + ec.w.length + ". Červená políčka zkontroluj v tabulce.", "err");
+    }
+  }
+  byId("ec-check").addEventListener("click", ecCheck);
+  byId("ec-next").addEventListener("click", ecNew);
+  renderTable(byId("ec-tab"));
+  ecNew();
+
   byId("zq-next").addEventListener("click", zqNew);
   zqNew();
 
